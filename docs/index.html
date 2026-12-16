@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skill Hub — Write a skill once. Use it in every coding agent.</title>
-  <meta name="description" content="Keep one clean SKILL.md library in Git and sync safely across Claude Code, OpenAI Codex, and Google Antigravity without overwriting local edits.">
+  <title>Skill Hub — Write one skill. Sync it everywhere.</title>
+  <meta name="description" content="Write a SKILL.md once and run one Python script to sync it cleanly across Claude Code, OpenAI Codex, and Google Antigravity.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ming-tai-yang.github.io/skill-hub/">
-  <meta property="og:title" content="Skill Hub — Write a skill once. Use it in every coding agent.">
-  <meta property="og:description" content="Sync portable SKILL.md workflows across Claude Code, OpenAI Codex, and Antigravity with zero dependencies and conflict-safe protection.">
+  <meta property="og:title" content="Skill Hub — Write one skill. Sync it everywhere.">
+  <meta property="og:description" content="Write a SKILL.md once and run one Python script to sync it across Claude Code, OpenAI Codex, and Google Antigravity.">
   <meta property="og:image" content="https://ming-tai-yang.github.io/skill-hub/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Skill Hub — Portable SKILL.md library for coding agents">
-  <meta name="twitter:description" content="Keep one clean SKILL.md library in Git and sync safely across Claude Code, Codex, and Antigravity.">
+  <meta name="twitter:title" content="Skill Hub — Portable SKILL.md sync script">
+  <meta name="twitter:description" content="Write a SKILL.md once and sync it cleanly across Claude Code, Codex, and Antigravity.">
   <meta name="twitter:image" content="https://ming-tai-yang.github.io/skill-hub/og-card.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a5e'/%3E%3Cstop offset='55%25' stop-color='%23fe5226'/%3E%3Cstop offset='100%25' stop-color='%23e63b0f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='7' width='28' height='18' rx='5' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap">
   <script>
     (function () {
       var pref = localStorage.getItem('skillhub-theme') || 'auto';
@@ -27,6 +27,10 @@
       var lang = savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
       document.documentElement.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var savedMotion = localStorage.getItem('skillhub-motion');
+      var motion = savedMotion || (reduced ? 'still' : 'live');
+      document.documentElement.setAttribute('data-motion', motion);
     })();
   </script>
   <link rel="stylesheet" href="./styles.css">
@@ -43,7 +47,7 @@
       </div>
 
       <nav class="center-nav" aria-label="Primary">
-        <a href="#architecture" data-i18n="navArch">How it works</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
         <a href="#example" data-i18n="navExample">Example</a>
         <a href="#quickstart" data-i18n="navStart">Quickstart</a>
         <a href="#faq">FAQ</a>
@@ -84,38 +88,38 @@
 
   <main id="top">
     <!-- =================================================================
-         HERO: Plain-language value proposition + beginner onboarding
+         HERO: Simple, honest summary of what Skill Hub does
          ================================================================= -->
     <section class="hero wrap">
       <a class="announce-pill" href="#architecture">
         <span class="hub-mark" aria-hidden="true"></span>
-        <span data-i18n="heroPill">Works across Claude Code, OpenAI Codex &amp; Google Antigravity</span>
+        <span data-i18n="heroPill">Claude Code · OpenAI Codex · Google Antigravity</span>
         <span aria-hidden="true">→</span>
       </a>
 
       <h1>
-        <span data-i18n="heroTitle1">Write a skill once.</span><br>
-        <span data-i18n="heroTitle2">Use it in every coding agent</span><span class="hub-mark stop" aria-hidden="true"></span>
+        <span data-i18n="heroTitle1">Write one skill.</span><br>
+        <span data-i18n="heroTitle2">Sync it everywhere</span><span class="hub-mark stop" aria-hidden="true"></span>
       </h1>
 
       <p class="hero-sub" data-i18n="heroSub">
-        Stop manually copying SKILL.md folders across three hidden directories. Keep one clean library in Git, distribute to every harness in one step, and never overwrite tweaks you just made locally.
+        Write a SKILL.md once in one folder, run a single Python script, and sync it cleanly to every coding agent you use.
       </p>
 
       <div class="hero-ctas">
         <a class="btn-primary" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="heroBtnGh">Explore on GitHub</span>
+          <span data-i18n="heroBtnGh">View on GitHub</span>
           <span class="arrow-shift" aria-hidden="true">→</span>
         </a>
         <button type="button" class="cli-pill" id="copy-agent-prompt">
           <span class="cli-dollar">✦</span>
-          <span data-i18n="heroBtnAgent">Copy setup prompt for your AI agent</span>
+          <span data-i18n="heroBtnAgent">Copy preview prompt for your AI agent</span>
           <span class="copy-icon" aria-hidden="true">⧉</span>
         </button>
       </div>
 
       <p class="agent-prompt-row">
-        <span data-i18n="heroCliHint">Prefer terminal?</span>
+        <span data-i18n="heroCliHint">Or clone directly:</span>
         <button type="button" class="link-underline mono-inline" data-copy="git clone https://github.com/Ming-Tai-Yang/skill-hub.git">
           $ git clone https://github.com/Ming-Tai-Yang/skill-hub.git ⧉
         </button>
@@ -123,118 +127,283 @@
     </section>
 
     <!-- =================================================================
-         01 / 04: THE CROSS-HARNESS ARCHITECTURE LOOP (No auto-jump!)
+         01 / 04: CLOUD REFERENCE ARCHITECTURE + ARCHIFY DYNAMIC FLOW SVG
          ================================================================= -->
     <section class="arch-section wrap" id="architecture">
       <div class="section-folio-bar">
         <div class="section-folio-left">
           <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow" data-i18n="archEyebrow">HOW IT WORKS ACROSS HARNESSES</span>
+          <span class="eyebrow" data-i18n="archEyebrow">SYSTEM ARCHITECTURE</span>
         </div>
         <span class="folio">01 / 04</span>
       </div>
 
       <div class="arch-head-row">
         <div>
-          <h2 class="section-heading" data-i18n="archHeading">How one skill moves safely between tools.</h2>
+          <h2 class="section-heading" data-i18n="archHeading">One skill, one script, three folders.</h2>
           <p class="section-sub" data-i18n="archSub">
-            Each coding agent expects skills in a different folder and format. Click the three everyday moments below to see how Skill Hub keeps them in sync.
+            Step through ① → ② → ③ or click any box in the diagram to trace how a skill is checked and synced across tools.
           </p>
         </div>
-
-        <!-- 3 User-Controlled Flow Buttons (No auto-advance) -->
-        <div class="flow-switcher" role="tablist" aria-label="Workflow lifecycle stages">
-          <button type="button" role="tab" aria-selected="true" class="flow-btn active" data-flow="install" data-i18n="flowTab1">
-            01 · Distribute (install)
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="flow-btn" data-flow="protect" data-i18n="flowTab2">
-            02 · Protect local edits
-          </button>
-          <button type="button" role="tab" aria-selected="false" class="flow-btn" data-flow="capture" data-i18n="flowTab3">
-            03 · Capture back
-          </button>
-        </div>
       </div>
 
-      <div class="ruler-top" aria-hidden="true">
-        <span class="folio" data-i18n="rulerLeft">ONE GIT SOURCE</span>
-        <div class="ruler-line"></div>
-        <span class="folio" data-i18n="rulerMid">PYTHON STDLIB · 0 DEPENDENCIES</span>
-        <div class="ruler-line"></div>
-        <span class="folio" data-i18n="rulerRight">EVERY HARNESS</span>
-      </div>
-
-      <!-- Visual 3-Column Pipeline Card -->
-      <div class="tile arch-board">
-        <div class="arch-grid">
-          <!-- Column 1: Source Repository -->
-          <div class="arch-node" id="arch-source-node">
-            <div class="node-header">
-              <span class="node-kicker" data-i18n="nodeRepoKicker">SINGLE SOURCE OF TRUTH</span>
-              <span class="node-pill" id="arch-repo-pill">Git Repo</span>
-            </div>
-            <h3 class="node-title" data-i18n="nodeRepoTitle">Your Skill Library</h3>
-            <div class="folder-box">
-              <div><span class="f-accent">skills/</span></div>
-              <div class="f-indent">├─ codebase-trace/<strong>SKILL.md</strong></div>
-              <div class="f-indent">└─ release-preflight/<strong>SKILL.md</strong></div>
-              <div class="f-muted">sources.json <span data-i18n="nodeSourcesHint">(pins 3rd-party plugins)</span></div>
-            </div>
-            <p class="node-caption" id="arch-repo-note"></p>
+      <div class="tile cloud-arch-card">
+        <!-- Archify-Style Diagram Control Bar -->
+        <div class="cloud-toolbar">
+          <div class="cloud-steps" role="tablist" aria-label="Progressive architecture steps">
+            <button type="button" role="tab" aria-selected="true" class="cloud-step-btn active" data-step="all" data-i18n="stepAll">
+              Overview
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cloud-step-btn" data-step="1" data-i18n="step1Btn">
+              ① Write SKILL.md
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cloud-step-btn" data-step="2" data-i18n="step2Btn">
+              ② Run library.py
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cloud-step-btn" data-step="3" data-i18n="step3Btn">
+              ③ Sync to tools
+            </button>
           </div>
 
-          <!-- Flow Connector 1 -->
-          <div class="arch-connector" aria-hidden="true">
-            <div class="conn-badge" id="conn-1-arrow">→</div>
-            <span class="conn-label" id="conn-1-label"></span>
-          </div>
-
-          <!-- Column 2: library.py Translator & Guard -->
-          <div class="arch-node arch-engine-node" id="arch-engine-node">
-            <div class="node-header">
-              <span class="node-kicker" data-i18n="nodeEngineKicker">TRANSLATOR &amp; SAFETY VALVE</span>
-              <span class="node-pill ok" id="arch-engine-pill"></span>
-            </div>
-            <h3 class="node-title"><code>library.py</code></h3>
-            <ul class="engine-checklist" id="arch-engine-list"></ul>
-          </div>
-
-          <!-- Flow Connector 2 -->
-          <div class="arch-connector" aria-hidden="true">
-            <div class="conn-badge" id="conn-2-arrow">→</div>
-            <span class="conn-label" id="conn-2-label"></span>
-          </div>
-
-          <!-- Column 3: 3 Destination Harnesses -->
-          <div class="arch-harnesses">
-            <div class="dest-card" id="dest-agy">
-              <div class="dest-top">
-                <strong>Google Antigravity</strong>
-                <span class="dest-status" id="status-agy"></span>
-              </div>
-              <code>~/.gemini/config/plugins/skill-hub/</code>
-              <span class="dest-special" data-i18n="agySpecial">★ Auto-creates plugin.json bundle</span>
-            </div>
-
-            <div class="dest-card" id="dest-claude">
-              <div class="dest-top">
-                <strong>Claude Code</strong>
-                <span class="dest-status" id="status-claude"></span>
-              </div>
-              <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code>
-            </div>
-
-            <div class="dest-card" id="dest-codex">
-              <div class="dest-top">
-                <strong>OpenAI Codex</strong>
-                <span class="dest-status" id="status-codex"></span>
-              </div>
-              <code>~/.codex/skills/&lt;name&gt;/SKILL.md</code>
-            </div>
+          <div class="cloud-toolbar-right">
+            <button type="button" class="cloud-next-btn" id="cloud-next-step" data-i18n="nextStepBtn">
+              Next step →
+            </button>
+            <button type="button" class="motion-toggle-btn" id="motion-toggle-btn" aria-pressed="true">
+              <span class="motion-dot" aria-hidden="true"></span>
+              <span id="motion-toggle-label">Live</span>
+            </button>
           </div>
         </div>
 
-        <!-- Bottom Plain-Language Explanation + Matching Command -->
+        <!-- Cloud Reference Architecture SVG Canvas -->
+        <div class="cloud-canvas-wrap">
+          <svg
+            id="cloud-arch-svg"
+            class="cloud-svg"
+            viewBox="0 0 980 392"
+            role="img"
+            aria-labelledby="cloud-svg-title"
+          >
+            <title id="cloud-svg-title" data-i18n="svgTitle">Skill Hub architecture: SKILL.md flows through library.py to Google Antigravity, Claude Code, and OpenAI Codex.</title>
+
+            <defs>
+              <!-- Subtle Architectural Dot Grid -->
+              <pattern id="cloud-dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" class="svg-grid-dot" />
+              </pattern>
+
+              <!-- Soft Drop Shadow for Service Cards -->
+              <filter id="card-elev" x="-8%" y="-8%" width="116%" height="122%">
+                <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.08" />
+              </filter>
+
+              <!-- Glowing Signal Pulse Filter -->
+              <filter id="packet-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Connector Arrowheads -->
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 1.8 L 8.5 5 L 1 8.2 z" class="svg-arrow-head" />
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 1.8 L 8.5 5 L 1 8.2 z" class="svg-arrow-head-active" />
+              </marker>
+
+              <!-- Reusable Motion Paths for Flowing Signal Packets -->
+              <path id="mpath-read" d="M 242 148 L 350 148" />
+              <path id="mpath-sources" d="M 242 292 L 288 292 Q 300 292 300 280 L 300 264 Q 300 252 312 252 L 350 252" />
+              <path id="mpath-agy" d="M 546 213 L 606 213 Q 618 213 618 201 L 618 127 Q 618 115 630 115 L 664 115" />
+              <path id="mpath-claude" d="M 546 213 L 664 213" />
+              <path id="mpath-codex" d="M 546 213 L 606 213 Q 618 213 618 225 L 618 299 Q 618 311 630 311 L 664 311" />
+            </defs>
+
+            <!-- Blueprint Grid Backdrop -->
+            <rect x="0" y="0" width="980" height="392" rx="12" fill="url(#cloud-dot-grid)" />
+
+            <!-- =========================================================
+                 SYSTEM BOUNDARY ZONES (GCP / Azure Reference Style)
+                 ========================================================= -->
+            <!-- Zone 1: Git / Source Folder -->
+            <g class="arch-zone zone-source" id="zone-source">
+              <rect x="20" y="22" width="236" height="348" rx="14" class="zone-rect zone-blue" />
+              <rect x="34" y="34" width="166" height="24" rx="6" class="zone-chip zone-chip-blue" />
+              <text x="46" y="50" class="zone-label zone-label-blue" data-i18n="svgZone1">1 · SKILL FOLDER (GIT)</text>
+            </g>
+
+            <!-- Zone 2: Python Sync Script -->
+            <g class="arch-zone zone-engine" id="zone-engine">
+              <rect x="336" y="22" width="224" height="348" rx="14" class="zone-rect zone-ember" />
+              <rect x="350" y="34" width="148" height="24" rx="6" class="zone-chip zone-chip-ember" />
+              <text x="362" y="50" class="zone-label zone-label-ember" data-i18n="svgZone2">2 · SYNC SCRIPT</text>
+            </g>
+
+            <!-- Zone 3: Local Coding Harnesses -->
+            <g class="arch-zone zone-targets" id="zone-targets">
+              <rect x="648" y="22" width="312" height="348" rx="14" class="zone-rect zone-mint" />
+              <rect x="664" y="34" width="184" height="24" rx="6" class="zone-chip zone-chip-mint" />
+              <text x="676" y="50" class="zone-label zone-label-mint" data-i18n="svgZone3">3 · AI TOOL FOLDERS</text>
+            </g>
+
+            <!-- =========================================================
+                 ORTHOGONAL CLOUD CONNECTORS + ARCHIFY SIGNAL PULSES
+                 ========================================================= -->
+            <!-- Edge 1B: Optional sources.json -> library.py -->
+            <g class="arch-edge" id="edge-sources">
+              <use href="#mpath-sources" class="pipe-base pipe-dashed" marker-end="url(#arrow-muted)" />
+              <use href="#mpath-sources" class="pipe-flow pipe-flow-subtle" />
+            </g>
+
+            <!-- Edge 1A: SKILL.md -> library.py -->
+            <g class="arch-edge" id="edge-read">
+              <use href="#mpath-read" class="pipe-base" marker-end="url(#arrow-muted)" />
+              <use href="#mpath-read" class="pipe-flow" marker-end="url(#arrow-active)" />
+              <!-- Flowing Packet 1 -->
+              <circle r="4" class="signal-packet" filter="url(#packet-glow)">
+                <animateMotion dur="2.1s" repeatCount="indefinite">
+                  <mpath href="#mpath-read" />
+                </animateMotion>
+              </circle>
+              <!-- Cloud Connector Verb Pill ① -->
+              <g class="edge-pill" transform="translate(258, 113)">
+                <rect x="0" y="0" width="76" height="22" rx="11" class="edge-pill-bg" />
+                <text x="38" y="14.5" text-anchor="middle" class="edge-pill-text" data-i18n="svgEdge1">① Read</text>
+              </g>
+            </g>
+
+            <!-- Edge 2: library.py -> 3 Harnesses Fan-Out Bus -->
+            <g class="arch-edge" id="edge-sync-agy">
+              <use href="#mpath-agy" class="pipe-base" marker-end="url(#arrow-muted)" />
+              <use href="#mpath-agy" class="pipe-flow" marker-end="url(#arrow-active)" />
+              <circle r="3.8" class="signal-packet packet-mint" filter="url(#packet-glow)">
+                <animateMotion dur="2.3s" begin="0.45s" repeatCount="indefinite">
+                  <mpath href="#mpath-agy" />
+                </animateMotion>
+              </circle>
+            </g>
+
+            <g class="arch-edge" id="edge-sync-claude">
+              <use href="#mpath-claude" class="pipe-base" marker-end="url(#arrow-muted)" />
+              <use href="#mpath-claude" class="pipe-flow" marker-end="url(#arrow-active)" />
+              <circle r="3.8" class="signal-packet packet-mint" filter="url(#packet-glow)">
+                <animateMotion dur="2.3s" begin="0.45s" repeatCount="indefinite">
+                  <mpath href="#mpath-claude" />
+                </animateMotion>
+              </circle>
+            </g>
+
+            <g class="arch-edge" id="edge-sync-codex">
+              <use href="#mpath-codex" class="pipe-base" marker-end="url(#arrow-muted)" />
+              <use href="#mpath-codex" class="pipe-flow" marker-end="url(#arrow-active)" />
+              <circle r="3.8" class="signal-packet packet-mint" filter="url(#packet-glow)">
+                <animateMotion dur="2.3s" begin="0.45s" repeatCount="indefinite">
+                  <mpath href="#mpath-codex" />
+                </animateMotion>
+              </circle>
+            </g>
+
+            <!-- Bus Junction Node + Cloud Verb Pill ② -->
+            <g class="arch-edge" id="edge-sync-label">
+              <circle cx="618" cy="213" r="4" class="bus-junction-dot" />
+              <g class="edge-pill" transform="translate(551, 179)">
+                <rect x="0" y="0" width="62" height="22" rx="11" class="edge-pill-bg" />
+                <text x="31" y="14.5" text-anchor="middle" class="edge-pill-text" data-i18n="svgEdge2">② Sync</text>
+              </g>
+            </g>
+
+            <!-- =========================================================
+                 CLICKABLE CLOUD SERVICE CARDS
+                 ========================================================= -->
+            <!-- Node 1: SKILL.md -->
+            <g class="svg-node" id="node-skill" data-node="skill" tabindex="0" role="button" aria-label="SKILL.md">
+              <rect x="34" y="84" width="208" height="128" rx="11" class="node-card node-card-blue" filter="url(#card-elev)" />
+              <!-- Service Icon Tile: Markdown Document -->
+              <rect x="48" y="98" width="38" height="38" rx="9" class="icon-tile icon-blue" />
+              <path d="M61 107h8l5 5v15a2 2 0 0 1-2 2H61a2 2 0 0 1-2-2v-18a2 2 0 0 1 2-2zm7 1.5V113h4.5M62.5 118h9M62.5 122.5h6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="icon-glyph-blue" />
+              <text x="98" y="114" class="svg-node-title mono">SKILL.md</text>
+              <text x="98" y="131" class="svg-node-path">skills/&lt;name&gt;/</text>
+              <line x1="48" y1="149" x2="228" y2="149" class="svg-card-divider" />
+              <text x="48" y="171" class="svg-node-desc" data-i18n="svgSkillDesc">Write your workflow once</text>
+              <rect x="48" y="182" width="88" height="19" rx="9.5" class="mini-tag tag-blue" />
+              <text x="92" y="195" text-anchor="middle" class="mini-tag-text tag-blue-text" data-i18n="svgSkillTag">Single source</text>
+            </g>
+
+            <!-- Node 2: sources.json (Optional) -->
+            <g class="svg-node" id="node-sources" data-node="sources" tabindex="0" role="button" aria-label="sources.json">
+              <rect x="34" y="236" width="208" height="112" rx="11" class="node-card node-card-dashed" filter="url(#card-elev)" />
+              <!-- Service Icon Tile: JSON Manifest -->
+              <rect x="48" y="250" width="36" height="36" rx="8" class="icon-tile icon-slate" />
+              <path d="M62 260c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 2.5 1 0 2 1 2 2.5v2c0 2 1 3 3 3M70 260c2 0 3 1 3 3v2c0 1.5 1 2.5 2 2.5-1 0-2 1-2 2.5v2c0 2-1 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="icon-glyph-slate" />
+              <text x="96" y="265" class="svg-node-title mono" style="font-size:13.5px">sources.json</text>
+              <text x="96" y="282" class="svg-node-path" data-i18n="svgSourcesOpt">optional manifest</text>
+              <line x1="48" y1="298" x2="228" y2="298" class="svg-card-divider" />
+              <text x="48" y="320" class="svg-node-desc" data-i18n="svgSourcesDesc">3rd-party plugin URLs</text>
+            </g>
+
+            <!-- Node 3: library.py (Central Sync Engine) -->
+            <g class="svg-node" id="node-script" data-node="script" tabindex="0" role="button" aria-label="library.py">
+              <rect x="350" y="96" width="196" height="214" rx="12" class="node-card node-card-ember" filter="url(#card-elev)" />
+              <!-- Service Icon Tile: Sync Engine -->
+              <rect x="364" y="112" width="40" height="40" rx="10" class="icon-tile icon-ember" />
+              <path d="M377 126l5 6-5 6M385 138h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="icon-glyph-ember" />
+              <text x="414" y="129" class="svg-node-title mono">library.py</text>
+              <text x="414" y="146" class="svg-node-path" data-i18n="svgScriptMeta">Python 3.10+ · 0 deps</text>
+              <line x1="364" y1="165" x2="532" y2="165" class="svg-card-divider" />
+
+              <!-- 3 Compact Capability Chips -->
+              <rect x="364" y="178" width="168" height="32" rx="7" class="engine-chip" />
+              <text x="375" y="198" class="engine-chip-text" data-i18n="svgCheck1">✓ Check --- header</text>
+
+              <rect x="364" y="218" width="168" height="32" rx="7" class="engine-chip" />
+              <text x="375" y="238" class="engine-chip-text" data-i18n="svgCheck2">✓ Block laptop paths</text>
+
+              <rect x="364" y="258" width="168" height="32" rx="7" class="engine-chip" />
+              <text x="375" y="278" class="engine-chip-text" data-i18n="svgCheck3">✓ Keep local edits safe</text>
+            </g>
+
+            <!-- Node 4: Google Antigravity -->
+            <g class="svg-node" id="node-agy" data-node="agy" tabindex="0" role="button" aria-label="Google Antigravity">
+              <rect x="664" y="74" width="280" height="82" rx="11" class="node-card node-card-target" filter="url(#card-elev)" />
+              <rect x="678" y="92" width="36" height="36" rx="9" class="icon-tile icon-mint" />
+              <path d="M696 101l2.2 5.3 5.3 2.2-5.3 2.2-2.2 5.3-2.2-5.3-5.3-2.2 5.3-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" class="icon-glyph-mint" />
+              <text x="726" y="106" class="svg-node-title">Google Antigravity</text>
+              <rect x="852" y="91" width="78" height="20" rx="10" class="mini-tag tag-ember" />
+              <text x="891" y="104.5" text-anchor="middle" class="mini-tag-text tag-ember-text">+ plugin.json</text>
+              <text x="726" y="128" class="svg-node-path">~/.gemini/config/plugins/skill-hub/</text>
+            </g>
+
+            <!-- Node 5: Claude Code -->
+            <g class="svg-node" id="node-claude" data-node="claude" tabindex="0" role="button" aria-label="Claude Code">
+              <rect x="664" y="172" width="280" height="82" rx="11" class="node-card node-card-target" filter="url(#card-elev)" />
+              <rect x="678" y="190" width="36" height="36" rx="9" class="icon-tile icon-amber" />
+              <rect x="687" y="199" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6" class="icon-glyph-amber" />
+              <path d="M692 205l3 3-3 3M697 211h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-glyph-amber" />
+              <text x="726" y="204" class="svg-node-title">Claude Code</text>
+              <rect x="864" y="189" width="66" height="20" rx="10" class="mini-tag tag-mint" />
+              <text x="897" y="202.5" text-anchor="middle" class="mini-tag-text tag-mint-text">SKILL.md</text>
+              <text x="726" y="226" class="svg-node-path">~/.claude/skills/&lt;name&gt;/SKILL.md</text>
+            </g>
+
+            <!-- Node 6: OpenAI Codex -->
+            <g class="svg-node" id="node-codex" data-node="codex" tabindex="0" role="button" aria-label="OpenAI Codex">
+              <rect x="664" y="270" width="280" height="82" rx="11" class="node-card node-card-target" filter="url(#card-elev)" />
+              <rect x="678" y="288" width="36" height="36" rx="9" class="icon-tile icon-indigo" />
+              <path d="M696 297l8 4.6v9.2l-8 4.6-8-4.6v-9.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" class="icon-glyph-indigo" />
+              <path d="M688 301.6l8 4.6 8-4.6M696 306.2v9.2" fill="none" stroke="currentColor" stroke-width="1.4" class="icon-glyph-indigo" />
+              <text x="726" y="302" class="svg-node-title">OpenAI Codex</text>
+              <rect x="864" y="287" width="66" height="20" rx="10" class="mini-tag tag-mint" />
+              <text x="897" y="300.5" text-anchor="middle" class="mini-tag-text tag-mint-text">SKILL.md</text>
+              <text x="726" y="324" class="svg-node-path">~/.codex/skills/&lt;name&gt;/SKILL.md</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Compact Inspector Strip (1-line plain summary + 1-line command) -->
         <div class="arch-story-bar">
           <p class="arch-story-text" id="arch-story-text"></p>
           <button type="button" class="arch-cmd-pill" id="arch-cmd-copy">
@@ -247,46 +416,43 @@
     </section>
 
     <!-- =================================================================
-         02 / 04: ONE REAL EXAMPLE + OPTIONAL INTERACTIVE CHECKER
+         02 / 04: SIMPLE CONCRETE EXAMPLE + SANITY CHECK
          ================================================================= -->
     <section class="section-block wrap" id="example">
       <div class="section-folio-bar">
         <div class="section-folio-left">
           <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow" data-i18n="exEyebrow">REAL-WORLD EXAMPLE</span>
+          <span class="eyebrow" data-i18n="exEyebrow">SIMPLE EXAMPLE</span>
         </div>
         <span class="folio">02 / 04</span>
       </div>
 
-      <h2 class="section-heading" data-i18n="exHeading">Moving a skill from one tool to another.</h2>
+      <h2 class="section-heading" data-i18n="exHeading">Write one SKILL.md, sync to three folders.</h2>
       <p class="section-sub" data-i18n="exSub">
-        Suppose you wrote a skill in Claude Code and want to bring it to Antigravity, Codex, and your second laptop. Click a common slip below—or edit the text directly—to see what happens in each tool without Skill Hub’s check.
+        Here is a minimal skill file. Before syncing, library.py does a quick check so a missing header or laptop-specific path won’t fail silently in another tool.
       </p>
 
       <article class="tile playground-tile">
-        <!-- Preset Scenario Bar -->
+        <!-- 3 Simple Preset Chips -->
         <div class="pg-toolbar">
           <div class="pg-presets" role="tablist" aria-label="Example scenarios">
             <button type="button" role="tab" aria-selected="true" class="pg-chip active" data-preset="clean" data-i18n="presetClean">
-              ✓ Portable skill
+              ✓ Standard SKILL.md
             </button>
             <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="noHeader" data-i18n="presetHeader">
-              ⚡ Forgot top --- header
+              ⚡ Missing --- header
             </button>
             <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="localPath" data-i18n="presetPath">
               ⚡ Hardcoded laptop path
             </button>
-            <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="secret" data-i18n="presetSecret">
-              ⚡ Left a test API key
-            </button>
           </div>
 
           <button type="button" class="pg-paste-btn" id="pg-clear-btn" data-i18n="pgClearBtn">
-            ✎ Paste your own SKILL.md
+            ✎ Test your own SKILL.md
           </button>
         </div>
 
-        <!-- Split Editor + Real Tool Outcomes -->
+        <!-- Split Editor + 3-Destination Sync Result -->
         <div class="pg-split">
           <div class="code-window">
             <div class="code-window-bar">
@@ -297,12 +463,12 @@
               </label>
               <span class="folio" id="pg-sha" style="color:#9a938b">SHA-256</span>
             </div>
-            <textarea id="pg-editor" rows="11" spellcheck="false" aria-label="SKILL.md content"></textarea>
+            <textarea id="pg-editor" rows="10" spellcheck="false" aria-label="SKILL.md content"></textarea>
           </div>
 
           <div class="outcome-panel">
             <div>
-              <span class="eyebrow" data-i18n="outcomeEyebrow">WHAT HAPPENS IN EACH HARNESS</span>
+              <span class="eyebrow" data-i18n="outcomeEyebrow">SYNC RESULT BY DESTINATION</span>
               <div class="outcome-list">
                 <div class="outcome-row">
                   <div>
@@ -313,36 +479,35 @@
                 </div>
                 <div class="outcome-row">
                   <div>
-                    <strong>OpenAI Codex</strong>
-                    <small>~/.codex/skills/</small>
-                  </div>
-                  <span class="outcome-badge" id="out-codex"></span>
-                </div>
-                <div class="outcome-row">
-                  <div>
                     <strong>Claude Code</strong>
                     <small>~/.claude/skills/</small>
                   </div>
                   <span class="outcome-badge" id="out-claude"></span>
                 </div>
+                <div class="outcome-row">
+                  <div>
+                    <strong>OpenAI Codex</strong>
+                    <small>~/.codex/skills/</small>
+                  </div>
+                  <span class="outcome-badge" id="out-codex"></span>
+                </div>
               </div>
             </div>
 
-            <!-- Plain-Language Diagnosis + 1-Click Auto-Fix -->
             <div class="diag-box" id="diag-box">
               <strong id="diag-title"></strong>
               <p id="diag-desc"></p>
               <button type="button" class="autofix-btn" id="autofix-btn" hidden data-i18n="autofixLabel">
-                ✨ Fix it in one click
+                ✨ Fix automatically
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Integrated 1-Line Sync Command Bar -->
+        <!-- 1-Line Sync Command Bar -->
         <div class="pg-cmd-bar">
           <div class="pg-cmd-controls">
-            <span class="pg-cmd-label" data-i18n="syncToLabel">Sync command for:</span>
+            <span class="pg-cmd-label" data-i18n="syncToLabel">Sync to:</span>
             <div class="mini-seg" role="group" aria-label="Target harness">
               <button type="button" class="mini-seg-btn active" data-target-h="antigravity">Antigravity</button>
               <button type="button" class="mini-seg-btn" data-target-h="claude">Claude Code</button>
@@ -351,7 +516,7 @@
             </div>
             <label class="apply-check">
               <input type="checkbox" id="cmd-apply-toggle">
-              <span data-i18n="applyToggleLabel">Write files (<code>--apply</code>)</span>
+              <span data-i18n="applyToggleLabel">Apply changes (<code>--apply</code>)</span>
             </label>
           </div>
 
@@ -365,20 +530,20 @@
     </section>
 
     <!-- =================================================================
-         03 / 04: BEGINNER 3-STEP QUICKSTART
+         03 / 04: 3-STEP QUICKSTART (Plain & Practical)
          ================================================================= -->
     <section class="section-block wrap" id="quickstart">
       <div class="section-folio-bar">
         <div class="section-folio-left">
           <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow" data-i18n="qsEyebrow">BEGINNER QUICKSTART</span>
+          <span class="eyebrow" data-i18n="qsEyebrow">QUICKSTART</span>
         </div>
         <span class="folio">03 / 04</span>
       </div>
 
-      <h2 class="section-heading" data-i18n="qsHeading">Start your own portable library in three steps.</h2>
+      <h2 class="section-heading" data-i18n="qsHeading">Three steps to use it daily.</h2>
       <p class="section-sub" data-i18n="qsSub">
-        Keep the sync engine open-source, keep your personal know-how private, and set up any new computer in under a minute.
+        No background service and no extra packages—just a folder of Markdown skills and one Python script.
       </p>
 
       <div class="steps-grid">
@@ -387,15 +552,14 @@
             <span class="eyebrow">STEP 01</span>
             <span class="step-bars" aria-hidden="true"><i class="lit"></i><i></i><i></i></span>
           </div>
-          <h3 data-i18n="step1Title">Create your private vault</h3>
+          <h3 data-i18n="step1Title">Put your skill in skills/</h3>
           <p data-i18n="step1Desc">
-            Copy or template <code>skill-hub</code> into your own <strong>Private</strong> GitHub repo (e.g. <code>my-skills-private</code>) and drop your daily <code>SKILL.md</code> folders inside <code>skills/</code>.
+            Keep your own private copy of <code>skill-hub</code> and add each workflow as a simple <code>skills/&lt;name&gt;/SKILL.md</code> file.
           </p>
           <div class="mini-terminal">
-            my-skills-private/ <span class="t-dim">(Private Repo)</span><br>
+            my-skills/ <span class="t-dim">(Private Git Repo)</span><br>
             ├─ library.py<br>
-            ├─ sources.json<br>
-            └─ skills/your-workflow/SKILL.md
+            └─ skills/codebase-trace/SKILL.md
           </div>
         </article>
 
@@ -404,14 +568,14 @@
             <span class="eyebrow">STEP 02</span>
             <span class="step-bars" aria-hidden="true"><i></i><i class="lit"></i><i></i></span>
           </div>
-          <h3 data-i18n="step2Title">Preview first, then install</h3>
+          <h3 data-i18n="step2Title">Preview, then add --apply</h3>
           <p data-i18n="step2Desc">
-            Run without <code>--apply</code> to inspect a safe dry-run preview. When everything looks right, add <code>--apply</code> to sync across your installed coding agents.
+            Run once without <code>--apply</code> to preview what will be copied. Add <code>--apply</code> to write into the target tool’s folder.
           </p>
           <div class="mini-terminal">
-            <span class="t-acc">$</span> python library.py install --harness antigravity<br>
-            <span class="t-acc">$</span> python library.py install --harness antigravity --apply<br>
-            <span class="t-ok">OK</span> verified byte-for-byte
+            <span class="t-acc">$</span> python library.py install --harness claude<br>
+            <span class="t-acc">$</span> python library.py install --harness claude --apply<br>
+            <span class="t-ok">OK</span> synced &amp; verified
           </div>
         </article>
 
@@ -420,21 +584,20 @@
             <span class="eyebrow">STEP 03</span>
             <span class="step-bars" aria-hidden="true"><i></i><i></i><i class="lit"></i></span>
           </div>
-          <h3 data-i18n="step3Title">Keep 3rd-party suites separate</h3>
+          <h3 data-i18n="step3Title">Sync to your other tools</h3>
           <p data-i18n="step3Desc">
-            Don’t copy 80-branch community plugins into <code>skills/</code>. Record their repo URL and version once in <code>sources.json</code> so your personal library stays clutter-free.
+            Switch <code>--harness</code> to <code>codex</code> or <code>antigravity</code> anytime—or run <code>capture</code> if you edited a skill locally and want to save it back.
           </p>
           <div class="mini-terminal">
-            <span class="t-dim">// sources.json</span><br>
-            { "name": "pstack", "entry": "poteto-mode",<br>
-            &nbsp;&nbsp;"version": "0.9.160" }
+            <span class="t-acc">$</span> python library.py install --harness codex --apply<br>
+            <span class="t-acc">$</span> python library.py install --harness antigravity --apply
           </div>
         </article>
       </div>
     </section>
 
     <!-- =================================================================
-         04 / 04: CONCISE FAQ
+         04 / 04: SHORT, PRACTICAL FAQ
          ================================================================= -->
     <section class="section-block wrap" id="faq">
       <div class="section-folio-bar">
@@ -445,9 +608,9 @@
         <span class="folio">04 / 04</span>
       </div>
 
-      <h2 class="section-heading" data-i18n="faqHeading">Common questions.</h2>
+      <h2 class="section-heading" data-i18n="faqHeading">Quick answers.</h2>
       <p class="section-sub">
-        <span data-i18n="faqSub">Have another question or idea?</span>
+        <span data-i18n="faqSub">Questions or suggestions?</span>
         <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub/issues" target="_blank" rel="noopener noreferrer" data-i18n="faqIssueLink">Open an issue on GitHub ↗</a>
       </p>
 
@@ -455,44 +618,33 @@
         <details class="faq-item">
           <summary>
             <span class="faq-num">01</span>
-            <span class="faq-q" data-i18n="faqQ1">Why not just use symlinks (ln -s) across folders?</span>
+            <span class="faq-q" data-i18n="faqQ1">Why run a script instead of symlinking folders?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="faqA1">
-            Agent sandboxes frequently block symlinks and Windows NTFS junctions—and if an agent accidentally mangles a symlinked file during a task, your Git repository breaks immediately. Copying with digest verification isolates experiments until you intentionally run <code>capture</code>.
+            Many agent sandboxes block symlinks or Windows junctions, and Antigravity needs a <code>plugin.json</code> wrapper rather than a plain folder. Running <code>library.py</code> adapts the layout automatically and checks the file header first.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-num">02</span>
-            <span class="faq-q" data-i18n="faqQ2">What is the difference between the public repo and my private repo?</span>
+            <span class="faq-q" data-i18n="faqQ2">What if I tweaked a skill directly inside Claude Code or Codex?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="faqA2">
-            The public <code>Ming-Tai-Yang/skill-hub</code> repository shares the MIT-licensed sync script (<code>library.py</code>) and three generic starter examples. Your own private fork holds your real daily prompts, editorial checklists, and team workflows so nothing confidential is ever exposed.
+            <code>library.py</code> compares file hashes before copying. If a local file was edited, it skips overwriting by default so you don’t lose work—and you can run <code>python library.py capture &lt;skill&gt;</code> to pull that update back into your repo.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-num">03</span>
-            <span class="faq-q" data-i18n="faqQ3">Why does Antigravity need plugin.json while Claude and Codex don’t?</span>
+            <span class="faq-q" data-i18n="faqQ3">Why keep a public repo and a private repo?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="faqA3">
-            Claude Code and Codex scan loose skill folders under <code>~/.claude/skills/</code> and <code>~/.codex/skills/</code>. Antigravity organizes global customizations as toggleable plugins under <code>~/.gemini/config/plugins/&lt;name&gt;/</code>, so <code>--harness antigravity</code> automatically creates and validates <code>plugin.json</code> for you.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span class="faq-num">04</span>
-            <span class="faq-q" data-i18n="faqQ4">Does it require Node.js, pip packages, or a background daemon?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="faq-a" data-i18n="faqA4">
-            None at all. <code>library.py</code> uses only the Python 3.10+ standard library (~210 lines of readable code) and runs only when you invoke it.
+            The public <code>Ming-Tai-Yang/skill-hub</code> repo shares the MIT sync script and generic starter skills. Your private repo stores your personal or work-specific prompts so you can sync across computers without exposing internal workflows.
           </div>
         </details>
       </div>
@@ -504,9 +656,9 @@
     <section class="install-section wrap" id="install">
       <div class="install-banner">
         <h2>
-          <span data-i18n="ctaHeading">Carry your best workflows to every agent</span><span class="hub-mark stop stop-white" aria-hidden="true"></span>
+          <span data-i18n="ctaHeading">Write once, sync to every agent</span><span class="hub-mark stop stop-white" aria-hidden="true"></span>
         </h2>
-        <p data-i18n="ctaSub">Clone the zero-dependency sync engine on GitHub, or copy the prompt and let your AI agent preview it for you.</p>
+        <p data-i18n="ctaSub">Grab the zero-dependency Python script on GitHub, or let your AI agent run a dry-run preview first.</p>
         <div class="install-ctas">
           <a class="btn-paper" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
             <span data-i18n="ctaBtnGh">Open Repository on GitHub</span>
@@ -514,7 +666,7 @@
           </a>
           <button type="button" class="cli-pill-glass" id="cta-copy-agent">
             <span>✦</span>
-            <span data-i18n="ctaBtnAgent">Copy agent setup prompt</span>
+            <span data-i18n="ctaBtnAgent">Copy agent preview prompt</span>
             <span aria-hidden="true">⧉</span>
           </button>
         </div>
@@ -535,13 +687,13 @@
             <span>skill-hub</span>
           </div>
           <p style="margin:0;color:var(--muted);font-size:13.5px;max-width:32ch" data-i18n="footerTagline">
-            Portable SKILL.md sync and protection across AI coding harnesses.
+            One folder of SKILL.md files, synced cleanly across your AI coding tools.
           </p>
         </div>
         <div>
           <h4 data-i18n="footerColGuide">Guide</h4>
           <ul>
-            <li><a href="#architecture" data-i18n="navArch">How it works</a></li>
+            <li><a href="#architecture" data-i18n="navArch">Architecture</a></li>
             <li><a href="#example" data-i18n="navExample">Example</a></li>
             <li><a href="#quickstart" data-i18n="navStart">Quickstart</a></li>
             <li><a href="#faq">FAQ</a></li>

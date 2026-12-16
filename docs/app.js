@@ -2,299 +2,271 @@ const REPO_URL = 'https://github.com/Ming-Tai-Yang/skill-hub';
 
 const I18N = {
   en: {
-    pageTitle: 'Skill Hub — Write a skill once. Use it in every coding agent.',
-    navArch: 'How it works',
+    pageTitle: 'Skill Hub — Write one skill. Sync it everywhere.',
+    navArch: 'Architecture',
     navExample: 'Example',
     navStart: 'Quickstart',
     navCta: 'GitHub',
-    heroPill: 'Works across Claude Code, OpenAI Codex &amp; Google Antigravity',
-    heroTitle1: 'Write a skill once.',
-    heroTitle2: 'Use it in every coding agent',
+    heroPill: 'Claude Code · OpenAI Codex · Google Antigravity',
+    heroTitle1: 'Write one skill.',
+    heroTitle2: 'Sync it everywhere',
     heroSub:
-      'Stop manually copying SKILL.md folders across three hidden directories. Keep one clean library in Git, distribute to every harness in one step, and never overwrite tweaks you just made locally.',
-    heroBtnGh: 'Explore on GitHub',
-    heroBtnAgent: 'Copy setup prompt for your AI agent',
-    heroCliHint: 'Prefer terminal?',
-    archEyebrow: 'HOW IT WORKS ACROSS HARNESSES',
-    archHeading: 'How one skill moves safely between tools.',
+      'Write a SKILL.md once in one folder, run a single Python script, and sync it cleanly to every coding agent you use.',
+    heroBtnGh: 'View on GitHub',
+    heroBtnAgent: 'Copy preview prompt for your AI agent',
+    heroCliHint: 'Or clone directly:',
+    archEyebrow: 'SYSTEM ARCHITECTURE',
+    archHeading: 'One skill, one script, three folders.',
     archSub:
-      'Each coding agent expects skills in a different folder and format. Click the three everyday moments below to see how Skill Hub keeps them in sync.',
-    flowTab1: '01 · Distribute (install)',
-    flowTab2: '02 · Protect local edits',
-    flowTab3: '03 · Capture back',
-    rulerLeft: 'ONE GIT SOURCE',
-    rulerMid: 'PYTHON STDLIB · 0 DEPENDENCIES',
-    rulerRight: 'EVERY HARNESS',
-    nodeRepoKicker: 'SINGLE SOURCE OF TRUTH',
-    nodeRepoTitle: 'Your Skill Library',
-    nodeSourcesHint: '(pins 3rd-party plugins)',
-    nodeEngineKicker: 'TRANSLATOR &amp; SAFETY VALVE',
-    agySpecial: '★ Auto-creates plugin.json bundle',
-    exEyebrow: 'REAL-WORLD EXAMPLE',
-    exHeading: 'Moving a skill from one tool to another.',
+      'Step through ① → ② → ③ or click any box in the diagram to trace how a skill is checked and synced across tools.',
+    stepAll: 'Overview',
+    step1Btn: '① Write SKILL.md',
+    step2Btn: '② Run library.py',
+    step3Btn: '③ Sync to tools',
+    nextStepBtn: 'Next step →',
+    svgTitle:
+      'Skill Hub architecture: SKILL.md flows through library.py to Google Antigravity, Claude Code, and OpenAI Codex.',
+    svgZone1: '1 · SKILL FOLDER (GIT)',
+    svgZone2: '2 · SYNC SCRIPT',
+    svgZone3: '3 · AI TOOL FOLDERS',
+    svgEdge1: '① Read',
+    svgEdge2: '② Sync',
+    svgSkillDesc: 'Write your workflow once',
+    svgSkillTag: 'Single source',
+    svgSourcesOpt: 'optional manifest',
+    svgSourcesDesc: '3rd-party plugin URLs',
+    svgScriptMeta: 'Python 3.10+ · 0 deps',
+    svgCheck1: '✓ Check --- header',
+    svgCheck2: '✓ Block laptop paths',
+    svgCheck3: '✓ Keep local edits',
+    exEyebrow: 'SIMPLE EXAMPLE',
+    exHeading: 'Write one SKILL.md, sync to three folders.',
     exSub:
-      'Suppose you wrote a skill in Claude Code and want to bring it to Antigravity, Codex, and your second laptop. Click a common slip below—or edit the text directly—to see what happens in each tool.',
-    presetClean: '✓ Portable skill',
-    presetHeader: '⚡ Forgot top --- header',
+      'Here is a minimal skill file. Before syncing, library.py does a quick check so a missing header or laptop-specific path won’t fail silently in another tool.',
+    presetClean: '✓ Standard SKILL.md',
+    presetHeader: '⚡ Missing --- header',
     presetPath: '⚡ Hardcoded laptop path',
-    presetSecret: '⚡ Left a test API key',
-    pgClearBtn: '✎ Paste your own SKILL.md',
-    outcomeEyebrow: 'WHAT HAPPENS IN EACH HARNESS',
-    autofixLabel: '✨ Fix it in one click',
-    syncToLabel: 'Sync command for:',
-    applyToggleLabel: 'Write files (<code>--apply</code>)',
-    qsEyebrow: 'BEGINNER QUICKSTART',
-    qsHeading: 'Start your own portable library in three steps.',
+    pgClearBtn: '✎ Test your own SKILL.md',
+    outcomeEyebrow: 'SYNC RESULT BY DESTINATION',
+    autofixLabel: '✨ Fix automatically',
+    syncToLabel: 'Sync to:',
+    applyToggleLabel: 'Apply changes (<code>--apply</code>)',
+    qsEyebrow: 'QUICKSTART',
+    qsHeading: 'Three steps to use it daily.',
     qsSub:
-      'Keep the sync engine open-source, keep your personal know-how private, and set up any new computer in under a minute.',
-    step1Title: 'Create your private vault',
+      'No background service and no extra packages—just a folder of Markdown skills and one Python script.',
+    step1Title: 'Put your skill in skills/',
     step1Desc:
-      'Copy or template <code>skill-hub</code> into your own <strong>Private</strong> GitHub repo (e.g. <code>my-skills-private</code>) and drop your daily <code>SKILL.md</code> folders inside <code>skills/</code>.',
-    step2Title: 'Preview first, then install',
+      'Keep your own private copy of <code>skill-hub</code> and add each workflow as a simple <code>skills/&lt;name&gt;/SKILL.md</code> file.',
+    step2Title: 'Preview, then add --apply',
     step2Desc:
-      'Run without <code>--apply</code> to inspect a safe dry-run preview. When everything looks right, add <code>--apply</code> to sync across your installed coding agents.',
-    step3Title: 'Keep 3rd-party suites separate',
+      'Run once without <code>--apply</code> to preview what will be copied. Add <code>--apply</code> to write into the target tool’s folder.',
+    step3Title: 'Sync to your other tools',
     step3Desc:
-      'Don’t copy 80-branch community plugins into <code>skills/</code>. Record their repo URL and version once in <code>sources.json</code> so your personal library stays clutter-free.',
-    faqHeading: 'Common questions.',
-    faqSub: 'Have another question or idea?',
+      'Switch <code>--harness</code> to <code>codex</code> or <code>antigravity</code> anytime—or run <code>capture</code> if you edited a skill locally and want to save it back.',
+    faqHeading: 'Quick answers.',
+    faqSub: 'Questions or suggestions?',
     faqIssueLink: 'Open an issue on GitHub ↗',
-    faqQ1: 'Why not just use symlinks (ln -s) across folders?',
+    faqQ1: 'Why run a script instead of symlinking folders?',
     faqA1:
-      'Agent sandboxes frequently block symlinks and Windows NTFS junctions—and if an agent accidentally mangles a symlinked file during a task, your Git repository breaks immediately. Copying with digest verification isolates experiments until you intentionally run <code>capture</code>.',
-    faqQ2: 'What is the difference between the public repo and my private repo?',
+      'Many agent sandboxes block symlinks or Windows junctions, and Antigravity needs a <code>plugin.json</code> wrapper rather than a plain folder. Running <code>library.py</code> adapts the layout automatically and checks the file header first.',
+    faqQ2: 'What if I tweaked a skill directly inside Claude Code or Codex?',
     faqA2:
-      'The public <code>Ming-Tai-Yang/skill-hub</code> repository shares the MIT-licensed sync script (<code>library.py</code>) and three generic starter examples. Your own private fork holds your real daily prompts, editorial checklists, and team workflows so nothing confidential is ever exposed.',
-    faqQ3: 'Why does Antigravity need plugin.json while Claude and Codex don’t?',
+      '<code>library.py</code> compares file hashes before copying. If a local file was edited, it skips overwriting by default so you don’t lose work—and you can run <code>python library.py capture &lt;skill&gt;</code> to pull that update back into your repo.',
+    faqQ3: 'Why keep a public repo and a private repo?',
     faqA3:
-      'Claude Code and Codex scan loose skill folders under <code>~/.claude/skills/</code> and <code>~/.codex/skills/</code>. Antigravity organizes global customizations as toggleable plugins under <code>~/.gemini/config/plugins/&lt;name&gt;/</code>, so <code>--harness antigravity</code> automatically creates and validates <code>plugin.json</code> for you.',
-    faqQ4: 'Does it require Node.js, pip packages, or a background daemon?',
-    faqA4:
-      'None at all. <code>library.py</code> uses only the Python 3.10+ standard library (~210 lines of readable code) and runs only when you invoke it.',
-    ctaHeading: 'Carry your best workflows to every agent',
-    ctaSub:
-      'Clone the zero-dependency sync engine on GitHub, or copy the prompt and let your AI agent preview it for you.',
+      'The public <code>Ming-Tai-Yang/skill-hub</code> repo shares the MIT sync script and generic starter skills. Your private repo stores your personal or work-specific prompts so you can sync across computers without exposing internal workflows.',
+    ctaHeading: 'Write once, sync to every agent',
+    ctaSub: 'Grab the zero-dependency Python script on GitHub, or let your AI agent run a dry-run preview first.',
     ctaBtnGh: 'Open Repository on GitHub',
-    ctaBtnAgent: 'Copy agent setup prompt',
-    footerTagline: 'Portable SKILL.md sync and protection across AI coding harnesses.',
+    ctaBtnAgent: 'Copy agent preview prompt',
+    footerTagline: 'One folder of SKILL.md files, synced cleanly across your AI coding tools.',
     footerColGuide: 'Guide',
     footerColRepo: 'Open Source',
     footerColAuthor: 'Author',
     footerFieldNote: 'Design Field Note ↗',
     footerLicense: 'MIT License · Zero external runtime dependencies',
+    motionLive: 'Live',
+    motionStill: 'Still',
     toastCopied: 'Copied to clipboard',
     toastPrompt: 'Copied safe preview prompt for your AI agent',
     agentPrompt: `Clone ${REPO_URL} into a temporary folder, run "python library.py list" to inspect the starter skills, then run a dry-run preview ("python library.py install --harness antigravity") without --apply and show me what it would do before installing anything.`,
   },
   zh: {
-    pageTitle: 'Skill Hub — 寫一次工作流，帶去每一套 AI 開發工具',
-    navArch: '運作架構',
-    navExample: '實例體驗',
-    navStart: '新手上手',
+    pageTitle: 'Skill Hub — 寫好一份 Skill，一鍵同步到所有工具',
+    navArch: '雲端架構圖',
+    navExample: '簡單實例',
+    navStart: '三步上手',
     navCta: 'GitHub',
-    heroPill: '同時支援 Claude Code、OpenAI Codex 與 Google Antigravity',
-    heroTitle1: '寫一次工作流，',
-    heroTitle2: '帶去每一套 AI 開發工具',
+    heroPill: '同時支援 Claude Code · OpenAI Codex · Google Antigravity',
+    heroTitle1: '寫好一份 Skill，',
+    heroTitle2: '同步到每一套工具',
     heroSub:
-      '不用再手動把 SKILL.md 複製到三個不同的隱藏資料夾。在 Git 維護唯一一份乾淨原稿，一鍵分發到各家工具，而且絕不會覆蓋你剛在本地微調好的版本。',
+      '在同一個資料夾寫好 SKILL.md，執行一支零依賴 Python 腳本，就能自動同步到 Claude Code、OpenAI Codex 與 Google Antigravity。',
     heroBtnGh: '前往 GitHub 查看',
-    heroBtnAgent: '複製「交給 AI Agent 安全預覽」指令',
-    heroCliHint: '習慣自己開終端機？',
-    archEyebrow: '跨 HARNESS 運作全貌',
-    archHeading: '一份技能，在不同工具之間是怎麼流動的？',
+    heroBtnAgent: '複製「交給 AI Agent 預覽」指令',
+    heroCliHint: '或直接 Clone：',
+    archEyebrow: '系統運作架構',
+    archHeading: '寫好一份技能，透過腳本同步到各處。',
     archSub:
-      '每套 AI 工具讀取技能的資料夾與格式規定都不同。點選下方三個日常階段，看 Skill Hub 如何讓它們保持同步又不互蓋心血：',
-    flowTab1: '01 · 初次分發 (install)',
-    flowTab2: '02 · 本地改過防覆蓋',
-    flowTab3: '03 · 改完收回原稿 (capture)',
-    rulerLeft: '唯一 GIT 原稿',
-    rulerMid: '純 PYTHON 標準庫 · 0 外部依賴',
-    rulerRight: '自動適配三大工具',
-    nodeRepoKicker: '唯一維護入口',
-    nodeRepoTitle: '你的 Git 技能庫',
-    nodeSourcesHint: '（記錄第三方大套件來源）',
-    nodeEngineKicker: '格式轉譯與安全閥',
-    agySpecial: '★ 自動補上 plugin.json 外掛設定檔',
-    exEyebrow: '一個真實搬移例子',
-    exHeading: '當你把寫好的技能搬去另一套工具時…',
+      '點選上方 ① → ② → ③ 漸進步驟（或直接點圖中任一方塊），就能看懂一份技能如何從資料夾分發到不同工具。',
+    stepAll: '完整全覽',
+    step1Btn: '① 寫好 SKILL.md',
+    step2Btn: '② 執行同步腳本',
+    step3Btn: '③ 同步到各處',
+    nextStepBtn: '下一步 →',
+    svgTitle:
+      'Skill Hub 架構圖：寫好一份 SKILL.md，透過 library.py 同步到 Google Antigravity、Claude Code 與 OpenAI Codex。',
+    svgZone1: '1 · 你的技能資料夾 (Git)',
+    svgZone2: '2 · Python 同步腳本',
+    svgZone3: '3 · 各家 AI 工具目錄',
+    svgEdge1: '① 讀取',
+    svgEdge2: '② 同步',
+    svgSkillDesc: '只需要維護這一份原稿',
+    svgSkillTag: '唯一來源',
+    svgSourcesOpt: '選填清單',
+    svgSourcesDesc: '記錄外部外掛網址',
+    svgScriptMeta: 'Python 3.10+ · 零依賴',
+    svgCheck1: '✓ 檢查開頭 --- 格式',
+    svgCheck2: '✓ 攔截本機專屬路徑',
+    svgCheck3: '✓ 改過的檔案不硬蓋',
+    exEyebrow: '簡單實例',
+    exHeading: '寫好一份 SKILL.md，同步到三個地方。',
     exSub:
-      '假設你在 Claude Code 寫好一份技能，今天想搬去 Antigravity、Codex 跟新筆電。點選下方常見的三種小疏忽（或直接在左邊改字），看各家工具會發生什麼事：',
-    presetClean: '✓ 標準可攜寫法',
-    presetHeader: '⚡ 漏寫開頭 --- 資訊',
-    presetPath: '⚡ 寫死這台電腦路徑',
-    presetSecret: '⚡ 順手貼了測試金鑰',
-    pgClearBtn: '✎ 清空貼上自己的 SKILL.md',
-    outcomeEyebrow: '放進各家工具會發生什麼事',
-    autofixLabel: '✨ 一鍵幫我修好看看',
-    syncToLabel: '產生同步指令：',
-    applyToggleLabel: '正式寫入檔案 (<code>--apply</code>)',
-    qsEyebrow: '新手 3 步上手',
-    qsHeading: '三分鐘建好你自己的跨工具技能庫。',
-    qsSub:
-      '把同步引擎留給開源，把真正累積個人與工作 Know-how 的提示詞鎖進私人倉庫，以後換電腦一分鐘全部歸位。',
-    step1Title: '建立你的私人技能庫',
+      '下面就是一份最簡單的技能檔。同步前 library.py 會順手幫你檢查格式，避免少寫開頭或寫死電腦路徑，換一套工具就讀不到。',
+    presetClean: '✓ 標準寫法',
+    presetHeader: '⚡ 漏寫開頭 ---',
+    presetPath: '⚡ 寫死本機路徑',
+    pgClearBtn: '✎ 貼上自己的 SKILL.md',
+    outcomeEyebrow: '同步到各工具的結果',
+    autofixLabel: '✨ 一鍵補齊修正',
+    syncToLabel: '同步目標：',
+    applyToggleLabel: '正式寫入 (<code>--apply</code>)',
+    qsEyebrow: '三步上手',
+    qsHeading: '日常使用只要三個步驟。',
+    qsSub: '不用裝額外套件、也不用開背景程式——就是一個技能資料夾配上一支 Python 腳本。',
+    step1Title: '把技能放進 skills/',
     step1Desc:
-      '將 <code>skill-hub</code> 複製成你自己的 GitHub <strong>Private</strong> 私有倉庫（如 <code>my-skills-private</code>），把日常用的 <code>SKILL.md</code> 放進 <code>skills/</code>。',
-    step2Title: '先跑安全預覽，確認再安裝',
+      '在自己的 Private 倉庫裡，把寫好的工作流存成單純的 <code>skills/&lt;名稱&gt;/SKILL.md</code>。',
+    step2Title: '先預覽，再加 --apply',
     step2Desc:
-      '不加 <code>--apply</code> 時只會印出預覽清單、完全不改硬碟。確認無誤後加上 <code>--apply</code> 即可一鍵掛載到各工具。',
-    step3Title: '外部大套件只記來源清單',
+      '不加 <code>--apply</code> 時只會印出預覽清單、不會動到硬碟；確認無誤後加上 <code>--apply</code> 即可同步。',
+    step3Title: '隨時同步到其他工具',
     step3Desc:
-      '別把動輒幾十個子指令的社群大外掛複製進 <code>skills/</code>。將它們的網址與版本記在 <code>sources.json</code>，讓你的技能庫永遠乾淨好讀。',
+      '把 <code>--harness</code> 換成 <code>codex</code> 或 <code>antigravity</code> 就能分發過去；若在本地改過也能用 <code>capture</code> 收回。',
     faqHeading: '常見問題。',
-    faqSub: '還有其他問題或想法？',
-    faqIssueLink: '到 GitHub 開 Issue 討論 ↗',
-    faqQ1: '為什麼不直接用 Symlink（捷徑連結）指過去就好？',
+    faqSub: '有其他問題或建議？',
+    faqIssueLink: '到 GitHub 開 Issue ↗',
+    faqQ1: '為什麼用腳本同步，而不是直接建捷徑（Symlink）？',
     faqA1:
-      '一來許多 Agent 沙盒會直接阻擋 Symlink 與 Windows Junction；二來如果 Agent 在執行任務時不小心改壞檔案，你的 Git 原稿會瞬間被污染。用「檢查後複製＋明確執行 <code>capture</code> 收回」才能安全隔離日常實驗。',
-    faqQ2: '公開版倉庫跟我的私人技能庫有什麼差別？',
+      '許多 Agent 沙盒會阻擋 Symlink 或 Windows Junction，而且 Antigravity 需要額外包一層 <code>plugin.json</code> 才能載入。透過 <code>library.py</code> 同步能自動幫你轉好目錄結構並先做格式檢查。',
+    faqQ2: '如果我直接在某套工具裡改了技能，同步時會被蓋掉嗎？',
     faqA2:
-      '公開的 <code>Ming-Tai-Yang/skill-hub</code> 只提供 MIT 授權的同步引擎（<code>library.py</code>）與 3 個通用教學範例；你自己的 Private 倉庫則用來放真正日常工作用的提示詞與專案檢查表，不怕機密外洩。',
-    faqQ3: '為什麼 Antigravity 多一個 plugin.json，而 Claude 跟 Codex 不用？',
+      '不會。<code>library.py</code> 複製前會先核對檔案雜湊值，發現本地有修改時預設會跳過保護，不會硬蓋；之後你可以用 <code>python library.py capture &lt;技能名&gt;</code> 把新版收回倉庫。',
+    faqQ3: '公開版倉庫跟自己的私人倉庫怎麼分工？',
     faqA3:
-      'Claude Code 與 Codex 直接掃描 <code>~/.claude/skills/</code> 與 <code>~/.codex/skills/</code> 下的資料夾；Antigravity 則把全域擴充功能管理為可一鍵開關的 Plugin（<code>~/.gemini/config/plugins/&lt;name&gt;/</code>），因此 <code>--harness antigravity</code> 會自動幫你建立並校驗 <code>plugin.json</code>。',
-    faqQ4: '需要裝 Node.js、pip 套件或開著背景程式嗎？',
-    faqA4:
-      '完全不用。<code>library.py</code> 只用 Python 3.10+ 內建標準庫（約 210 行好讀的程式碼），只有你執行指令的那一秒才會運作。',
-    ctaHeading: '把打磨好的工作方法，帶去每一套工具',
-    ctaSub: '到 GitHub 取得零依賴同步引擎，或複製下方指令交給你的 AI Agent 先幫你跑安全預覽。',
+      '公開的 <code>Ming-Tai-Yang/skill-hub</code> 提供 MIT 開源同步腳本與通用範例；你自己的 Private 倉庫則放日常個人或工作專用的提示詞，跨電腦同步時不怕內部流程外洩。',
+    ctaHeading: '寫好一份技能，同步到每一套工具',
+    ctaSub: '到 GitHub 取得零依賴 Python 腳本，或複製指令讓你的 AI Agent 先跑一次安全預覽。',
     ctaBtnGh: '打開 GitHub 倉庫',
     ctaBtnAgent: '複製 AI Agent 預覽指令',
-    footerTagline: '跨 AI 開發工具的可攜式 SKILL.md 同步與保護引擎。',
+    footerTagline: '用一個資料夾管理 SKILL.md，乾淨同步到你常用的 AI 開發工具。',
     footerColGuide: '導覽',
     footerColRepo: '開源專案',
     footerColAuthor: '作者',
     footerFieldNote: '設計思考筆記 ↗',
     footerLicense: 'MIT 開源授權 · 零外部套件依賴',
+    motionLive: '動態 Live',
+    motionStill: '靜態 Still',
     toastCopied: '已複製到剪貼簿',
     toastPrompt: '已複製給 AI Agent 的安全預覽指令',
     agentPrompt: `請幫我把 ${REPO_URL} clone 到暫存資料夾，先執行 "python library.py list" 查看範例技能，再執行不加 --apply 的安全預覽指令 "python library.py install --harness antigravity"，把預覽結果貼給我看，等我確認後再正式安裝。`,
   },
 };
 
-const ARCH_FLOWS = {
-  install: {
+/* Progressive Cloud Architecture Views (Steps + Individual Node Clicks) */
+const STEP_ORDER = ['all', '1', '2', '3'];
+
+const ARCH_VIEWS = {
+  all: {
+    litZones: [],
+    litEdges: [],
+    litNodes: [],
     cmd: 'python library.py install --harness antigravity --apply',
-    arrow1: '→',
-    arrow2: '→',
-    pillTone: 'ok',
-    highlightClaude: '',
-    en: {
-      repoPill: 'Clean Source',
-      repoNote: 'You maintain plain Markdown folders in one Git repository—nothing tool-specific.',
-      c1Label: 'Validate',
-      c2Label: 'Adapt & Copy',
-      enginePill: 'Checks Passed',
-      bullets: [
-        '✓ Verifies top --- header (name & description) so strict tools don’t drop it',
-        '✓ Blocks hardcoded laptop paths (C:\\Users\\...) and stray API keys',
-        '✓ Copies via atomic temp staging and verifies SHA-256 digests',
-      ],
-      agy: { text: '✓ plugin.json + skills', tone: 'ok' },
-      claude: { text: '✓ Synced', tone: 'ok' },
-      codex: { text: '✓ Synced', tone: 'ok' },
-      story:
-        '<strong>01 · Distribute:</strong> One command adapts the same <code>SKILL.md</code> to each tool’s layout—loose folders for Claude &amp; Codex, and a toggleable <code>plugin.json</code> bundle for Antigravity.',
-    },
-    zh: {
-      repoPill: '唯一原稿',
-      repoNote: '你只需要在 Git 裡維護單純的 Markdown 資料夾，不用管各家工具的目錄差異。',
-      c1Label: '讀檔安檢',
-      c2Label: '轉譯分發',
-      enginePill: '安檢通過',
-      bullets: [
-        '✓ 確認開頭 --- 資訊齊全，避免搬去嚴格工具時「不報錯直接消失」',
-        '✓ 攔截寫死的個人電腦路徑（C:\\Users\\...）與誤貼的 API Key',
-        '✓ 先寫入同磁區暫存夾、核對 SHA-256 指紋無誤才原子替換',
-      ],
-      agy: { text: '✓ 外掛 + 技能就緒', tone: 'ok' },
-      claude: { text: '✓ 已同步', tone: 'ok' },
-      codex: { text: '✓ 已同步', tone: 'ok' },
-      story:
-        '<strong>01 · 初次分發：</strong>一行指令就能把同一份 <code>SKILL.md</code> 送進三套工具——發給 Claude 與 Codex 是獨立技能資料夾，發給 Antigravity 則自動包好 <code>plugin.json</code> 外掛。',
-    },
+    en: '<strong>End-to-end flow:</strong> Write one <code>SKILL.md</code> in your folder, run <code>library.py</code>, and it syncs cleanly to Antigravity, Claude Code, and Codex.',
+    zh: '<strong>完整流程：</strong>在資料夾寫好一份 <code>SKILL.md</code>，執行 <code>library.py</code> 腳本，就會自動檢查並同步到三套 AI 工具目錄。',
   },
-  protect: {
+  '1': {
+    litZones: ['zone-source'],
+    litEdges: [],
+    litNodes: ['node-skill', 'node-sources'],
+    cmd: 'python library.py list',
+    en: '<strong>Step ① · Write once:</strong> Keep plain <code>skills/&lt;name&gt;/SKILL.md</code> files in one Git folder instead of maintaining three copies by hand.',
+    zh: '<strong>步驟 ① · 寫好一份技能：</strong>只要在同一個資料夾維護 <code>skills/&lt;名稱&gt;/SKILL.md</code>，不用再手動顧三個隱藏目錄。',
+  },
+  '2': {
+    litZones: ['zone-source', 'zone-engine'],
+    litEdges: ['edge-read', 'edge-sources'],
+    litNodes: ['node-skill', 'node-sources', 'node-script'],
+    cmd: 'python library.py install --harness claude',
+    en: '<strong>Step ② · Run library.py:</strong> The script reads your skill and checks the top <code>---</code> header and paths (omit <code>--apply</code> for a safe dry-run preview).',
+    zh: '<strong>步驟 ② · 執行同步腳本：</strong><code>library.py</code> 讀取技能並順手檢查開頭 <code>---</code> 格式與本機路徑（不加 <code>--apply</code> 可先預覽）。',
+  },
+  '3': {
+    litZones: ['zone-engine', 'zone-targets'],
+    litEdges: ['edge-sync-agy', 'edge-sync-claude', 'edge-sync-codex', 'edge-sync-label'],
+    litNodes: ['node-script', 'node-agy', 'node-claude', 'node-codex'],
+    cmd: 'python library.py install --harness antigravity --apply',
+    en: '<strong>Step ③ · Sync to tools:</strong> Copies the verified skill into each tool’s expected folder—and automatically adds <code>plugin.json</code> for Antigravity.',
+    zh: '<strong>步驟 ③ · 同步到各處：</strong>將通過檢查的技能分發到各工具專屬目錄（若目標是 Antigravity 還會自動包好 <code>plugin.json</code>）。',
+  },
+  'node:skill': {
+    litZones: ['zone-source'],
+    litEdges: ['edge-read'],
+    litNodes: ['node-skill', 'node-script'],
+    cmd: 'python library.py list',
+    en: '<strong>SKILL.md:</strong> Your single Markdown workflow file with a short <code>name</code> and <code>description</code> header at the top.',
+    zh: '<strong>SKILL.md：</strong>你寫好的技能原稿，最上方帶一個簡單的 <code>name</code> 與 <code>description</code> 標題區即可跨工具通用。',
+  },
+  'node:sources': {
+    litZones: ['zone-source'],
+    litEdges: ['edge-sources'],
+    litNodes: ['node-sources', 'node-script'],
+    cmd: 'python library.py sources',
+    en: '<strong>sources.json (optional):</strong> Records external community plugin URLs and versions so you don’t have to vendor big 3rd-party repos into <code>skills/</code>.',
+    zh: '<strong>sources.json（選填）：</strong>用來記錄外部第三方套件的網址與版本，不用把別人的大專案整包塞進 <code>skills/</code>。',
+  },
+  'node:script': {
+    litZones: ['zone-engine'],
+    litEdges: ['edge-read', 'edge-sync-agy', 'edge-sync-claude', 'edge-sync-codex', 'edge-sync-label'],
+    litNodes: ['node-skill', 'node-script', 'node-agy', 'node-claude', 'node-codex'],
     cmd: 'python library.py install --harness claude --apply',
-    arrow1: '→',
-    arrow2: '⏸',
-    pillTone: 'warn',
-    highlightClaude: 'highlight-warn',
-    en: {
-      repoPill: 'Last Week’s Version',
-      repoNote: 'Your repo still has last week’s file, while you tweaked the prompt inside Claude Code yesterday.',
-      c1Label: 'Compare SHA',
-      c2Label: 'Auto-Brake',
-      enginePill: 'Edit Detected',
-      bullets: [
-        '⚡ Detects Claude Code’s folder differs from your Git repo',
-        '🛡️ Prints CONFLICT (unchanged) and leaves your local tweak untouched',
-        '✓ Unmodified skills in other tools still stay verified',
-      ],
-      agy: { text: '✓ Up to date', tone: 'ok' },
-      claude: { text: '🛡️ Local edit kept!', tone: 'warn' },
-      codex: { text: '✓ Up to date', tone: 'ok' },
-      story:
-        '<strong>02 · Protect local edits:</strong> Naive dotfile scripts blindly overwrite yesterday’s prompt refinements. Skill Hub spots the SHA-256 mismatch and <strong>stops automatically</strong> until you decide to back up or capture.',
-    },
-    zh: {
-      repoPill: '上週的舊原稿',
-      repoNote: 'Git 裡還是上週的版本，但你昨天在 Claude Code 趕專案時順手把 Prompt 改得更好了。',
-      c1Label: '比對指紋',
-      c2Label: '自動煞車',
-      enginePill: '偵測到本地修改',
-      bullets: [
-        '⚡ 比對 SHA-256 發現 Claude Code 裡的檔案已經被你微調過',
-        '🛡️ 預設印出 CONFLICT (unchanged) 並自動跳過，絕不蓋掉你的心血',
-        '✓ 其他沒改過的技能與工具依然保持同步',
-      ],
-      agy: { text: '✓ 保持最新', tone: 'ok' },
-      claude: { text: '🛡️ 已保護本地修改', tone: 'warn' },
-      codex: { text: '✓ 保持最新', tone: 'ok' },
-      story:
-        '<strong>02 · 本地防覆蓋：</strong>一般複製腳本一跑就會把你昨天剛調好的 Prompt 洗掉。Skill Hub 發現兩邊指紋不同時會<strong>自動停手保留現狀</strong>，讓你安心在任何工具裡隨時微調。',
-    },
+    en: '<strong>library.py:</strong> Zero-dependency Python 3.10+ script (~210 lines) that validates headers, skips locally edited files, and syncs cleanly.',
+    zh: '<strong>library.py：</strong>約 210 行的零依賴 Python 腳本，負責檢查格式、保護本地改過的檔案，並把技能分發到目標目錄。',
   },
-  capture: {
-    cmd: 'python library.py capture codebase-trace --harness claude --backup ../prev --apply',
-    arrow1: '←',
-    arrow2: '←',
-    pillTone: 'acc',
-    highlightClaude: 'highlight-acc',
-    en: {
-      repoPill: 'Updated + Backed Up',
-      repoNote: 'Previous repo version moves safely to ../prev/ outside Git, and your new edit becomes canonical.',
-      c1Label: 'Save to Git',
-      c2Label: 'Capture & Clean',
-      enginePill: 'Reverse Scan OK',
-      bullets: [
-        '🔍 Scans your edited skill for machine paths added during debugging',
-        '🔍 Checks that no temporary tokens or keys slipped in',
-        '📦 Backs up the old version outside the repo before updating skills/',
-      ],
-      agy: { text: 'Ready for next sync', tone: 'idle' },
-      claude: { text: '★ Captured from here', tone: 'acc' },
-      codex: { text: 'Ready for next sync', tone: 'idle' },
-      story:
-        '<strong>03 · Capture back:</strong> Happy with your refinement in Claude Code? Run <code>capture --backup</code> to screen out local paths, save it back to Git, and distribute the upgrade everywhere.',
-    },
-    zh: {
-      repoPill: '原稿更新＋舊版留底',
-      repoNote: '舊版會先移到倉庫外的 ../prev 資料夾安全備份，確認乾淨的新版才寫回 skills/ 準備 commit。',
-      c1Label: '寫回原稿',
-      c2Label: '反向擷取安檢',
-      enginePill: '反向安檢通過',
-      bullets: [
-        '🔍 檢查你在工具裡修改時，有沒有不小心寫死這台電腦的本機路徑',
-        '🔍 檢查測試時有沒有順手貼進臨時 Token 或 API Key',
-        '📦 自動將舊版備份到倉庫外，再更新 Git 原稿供其他工具同步',
-      ],
-      agy: { text: '待命（可隨時同步新版）', tone: 'idle' },
-      claude: { text: '★ 從此處收回新版', tone: 'acc' },
-      codex: { text: '待命（可隨時同步新版）', tone: 'idle' },
-      story:
-        '<strong>03 · 改完收回原稿：</strong>確定在 Claude Code 改出的新版更好用後，執行 <code>capture --backup</code> 就能先過濾本機路徑、收回 Git 原稿，接著一鍵分享給 Antigravity、Codex 與另一台電腦。',
-    },
+  'node:agy': {
+    litZones: ['zone-engine', 'zone-targets'],
+    litEdges: ['edge-sync-agy', 'edge-sync-label'],
+    litNodes: ['node-script', 'node-agy'],
+    cmd: 'python library.py install --harness antigravity --apply',
+    en: '<strong>Google Antigravity:</strong> Syncs into <code>~/.gemini/config/plugins/skill-hub/</code> and auto-generates the required <code>plugin.json</code> manifest.',
+    zh: '<strong>Google Antigravity：</strong>自動同步到 <code>~/.gemini/config/plugins/skill-hub/</code>，並幫你補齊外掛必備的 <code>plugin.json</code>。',
+  },
+  'node:claude': {
+    litZones: ['zone-engine', 'zone-targets'],
+    litEdges: ['edge-sync-claude', 'edge-sync-label'],
+    litNodes: ['node-script', 'node-claude'],
+    cmd: 'python library.py install --harness claude --apply',
+    en: '<strong>Claude Code:</strong> Syncs each skill directly to <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code> with SHA-256 verification.',
+    zh: '<strong>Claude Code：</strong>直接將技能同步到 <code>~/.claude/skills/&lt;名稱&gt;/SKILL.md</code> 並核對檔案雜湊一致。',
+  },
+  'node:codex': {
+    litZones: ['zone-engine', 'zone-targets'],
+    litEdges: ['edge-sync-codex', 'edge-sync-label'],
+    litNodes: ['node-script', 'node-codex'],
+    cmd: 'python library.py install --harness codex --apply',
+    en: '<strong>OpenAI Codex:</strong> Syncs each skill to <code>~/.codex/skills/&lt;name&gt;/SKILL.md</code> after confirming frontmatter fields are valid.',
+    zh: '<strong>OpenAI Codex：</strong>確認開頭資訊完整後，自動同步到 <code>~/.codex/skills/&lt;名稱&gt;/SKILL.md</code>。',
   },
 };
 
@@ -306,18 +278,13 @@ const PRESETS = {
   },
   noHeader: {
     folder: 'codebase-trace',
-    en: `# Codebase Trace\n\n1. Locate the entry script or route in the current workspace.\n2. Follow data through parsing, validation, and rendering.\n\n(Common slip: writing plain Markdown notes without the top --- metadata block.)`,
-    zh: `# 專案路徑導讀\n\n1. 從目前工作目錄找到建置或路由入口。\n2. 沿著解析、驗證到畫面輸出，標出對應檔案與函式。\n\n（最常見的小疏忽：直接寫 Markdown 筆記，忘了加最上面的 --- 標題資訊區）`,
+    en: `# Codebase Trace\n\n1. Locate the entry script or route in the current workspace.\n2. Follow data through parsing, validation, and rendering.\n\n(Forgot the top --- name & description block)`,
+    zh: `# 專案路徑導讀\n\n1. 從目前工作目錄找到建置或路由入口。\n2. 沿著解析、驗證到畫面輸出，標出對應檔案與函式。\n\n（少寫了最上面的 --- name 與 description 區塊）`,
   },
   localPath: {
     folder: 'codebase-trace',
-    en: `---\nname: codebase-trace\ndescription: Trace one feature from entry command to output before editing code.\n---\n\n# Codebase Trace\nAlways check C:\\Users\\jason\\Documents\\my-app\\architecture.md before tracing.`,
-    zh: `---\nname: codebase-trace\ndescription: 改碼前先追蹤一個功能從入口指令到最終畫面的完整呼叫路徑。\n---\n\n# 專案路徑導讀\n開始前請先讀取 C:\\Users\\jason\\Documents\\my-app\\architecture.md 確認規範。`,
-  },
-  secret: {
-    folder: 'codebase-trace',
-    en: `---\nname: codebase-trace\ndescription: Trace one feature from entry command to output before editing code.\n---\n\n# Codebase Trace\nQuery staging metrics with api_key = "sk-live-98a7bc65d4e3f2a1b0c9d8e7"`,
-    zh: `---\nname: codebase-trace\ndescription: 改碼前先追蹤一個功能從入口指令到最終畫面的完整呼叫路徑。\n---\n\n# 專案路徑導讀\n若需查詢測試機狀態，帶入 api_key = "sk-live-98a7bc65d4e3f2a1b0c9d8e7"`,
+    en: `---\nname: codebase-trace\ndescription: Trace one feature from entry command to output before editing code.\n---\n\n# Codebase Trace\nRead C:\\Users\\jason\\Documents\\my-app\\notes.md first.`,
+    zh: `---\nname: codebase-trace\ndescription: 改碼前先追蹤一個功能從入口指令到最終畫面的完整呼叫路徑。\n---\n\n# 專案路徑導讀\n開始前請先讀取 C:\\Users\\jason\\Documents\\my-app\\notes.md。`,
   },
 };
 
@@ -329,7 +296,8 @@ const SECRET_RE =
   /-----BEGIN [^\n]*PRIVATE KEY-----|sk-[a-zA-Z0-9_-]{20,}|github_pat_[\w]{30,}|gh[pousr]_[\w]{30,}|AKIA[A-Z0-9]{16}|(?:password|api[_-]?key|secret|access_token)["']?\s*[:=]\s*["']?[\w/-]{12,}/i;
 
 let currentLang = document.documentElement.getAttribute('data-lang') || 'en';
-let currentFlow = 'install';
+let currentMotion = document.documentElement.getAttribute('data-motion') || 'live';
+let currentArchView = 'all';
 let currentPreset = 'clean';
 let userEditedText = false;
 let targetHarness = 'antigravity';
@@ -366,6 +334,25 @@ function applyTheme(pref) {
   });
 }
 
+/* Archify-Style Live / Still Motion Governor */
+function applyMotion(mode) {
+  currentMotion = mode === 'still' ? 'still' : 'live';
+  localStorage.setItem('skillhub-motion', currentMotion);
+  document.documentElement.setAttribute('data-motion', currentMotion);
+
+  const btn = document.getElementById('motion-toggle-btn');
+  const label = document.getElementById('motion-toggle-label');
+  const isLive = currentMotion === 'live';
+  btn.setAttribute('aria-pressed', String(isLive));
+  label.textContent = isLive ? I18N[currentLang].motionLive : I18N[currentLang].motionStill;
+
+  const svg = document.getElementById('cloud-arch-svg');
+  if (svg && typeof svg.pauseAnimations === 'function') {
+    if (isLive) svg.unpauseAnimations();
+    else svg.pauseAnimations();
+  }
+}
+
 /* Language Switcher (EN / 中文) */
 function applyLang(lang) {
   currentLang = lang === 'zh' ? 'zh' : 'en';
@@ -381,59 +368,57 @@ function applyLang(lang) {
   const dict = I18N[currentLang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
+    if (dict[key] === undefined) return;
+    if (el instanceof SVGElement) {
+      el.textContent = dict[key];
+    } else {
+      el.innerHTML = dict[key];
+    }
   });
+
+  document.getElementById('motion-toggle-label').textContent =
+    currentMotion === 'live' ? dict.motionLive : dict.motionStill;
 
   if (!userEditedText && currentPreset && PRESETS[currentPreset]) {
     document.getElementById('pg-folder').value = PRESETS[currentPreset].folder;
     document.getElementById('pg-editor').value = PRESETS[currentPreset][currentLang];
   }
 
-  renderArch();
+  renderArchView();
   evaluatePlayground();
 }
 
-/* Section 01: Render Cross-Harness Flow Diagram */
-function renderArch() {
-  const flow = ARCH_FLOWS[currentFlow];
-  const copy = flow[currentLang];
+/* Section 01: Render Progressive Cloud Architecture View */
+function renderArchView() {
+  const view = ARCH_VIEWS[currentArchView] || ARCH_VIEWS.all;
+  const svg = document.getElementById('cloud-arch-svg');
+  const isOverview = currentArchView === 'all';
 
-  document.querySelectorAll('.flow-btn').forEach((btn) => {
-    const active = btn.dataset.flow === currentFlow;
+  document.querySelectorAll('.cloud-step-btn').forEach((btn) => {
+    const active = btn.dataset.step === currentArchView;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
   });
 
-  document.getElementById('arch-repo-pill').textContent = copy.repoPill;
-  document.getElementById('arch-repo-note').textContent = copy.repoNote;
-  document.getElementById('conn-1-arrow').textContent = flow.arrow1;
-  document.getElementById('conn-1-label').textContent = copy.c1Label;
-  document.getElementById('conn-2-arrow').textContent = flow.arrow2;
-  document.getElementById('conn-2-label').textContent = copy.c2Label;
+  svg.classList.toggle('has-focus', !isOverview);
 
-  const enginePill = document.getElementById('arch-engine-pill');
-  enginePill.textContent = copy.enginePill;
-  enginePill.className = `node-pill ${flow.pillTone}`;
+  document.querySelectorAll('.arch-zone').forEach((el) => {
+    el.classList.toggle('is-lit', view.litZones.includes(el.id));
+  });
+  document.querySelectorAll('.arch-edge').forEach((el) => {
+    el.classList.toggle('is-lit', view.litEdges.includes(el.id));
+  });
+  document.querySelectorAll('.svg-node').forEach((el) => {
+    const nodeKey = `node:${el.dataset.node}`;
+    el.classList.toggle('is-lit', view.litNodes.includes(el.id));
+    el.classList.toggle('is-selected', currentArchView === nodeKey);
+  });
 
-  document.getElementById('arch-engine-list').innerHTML = copy.bullets.map((b) => `<li>${b}</li>`).join('');
-
-  const setDest = (id, obj) => {
-    const el = document.getElementById(id);
-    el.textContent = obj.text;
-    el.className = `dest-status ${obj.tone}`;
-  };
-  setDest('status-agy', copy.agy);
-  setDest('status-claude', copy.claude);
-  setDest('status-codex', copy.codex);
-
-  const claudeCard = document.getElementById('dest-claude');
-  claudeCard.className = `dest-card ${flow.highlightClaude}`.trim();
-
-  document.getElementById('arch-story-text').innerHTML = copy.story;
-  document.getElementById('arch-cmd-code').textContent = flow.cmd;
+  document.getElementById('arch-story-text').innerHTML = view[currentLang];
+  document.getElementById('arch-cmd-code').textContent = view.cmd;
 }
 
-/* Section 02: Live SKILL.md Compatibility Checker */
+/* Section 02: Live SKILL.md Sanity Check */
 async function updateSha(text) {
   const shaEl = document.getElementById('pg-sha');
   try {
@@ -474,28 +459,24 @@ function evaluatePlayground() {
 
   if (!text.trim()) {
     setBadge('out-agy', zh ? '等待輸入…' : 'Waiting…', 'warn');
-    setBadge('out-codex', zh ? '等待輸入…' : 'Waiting…', 'warn');
     setBadge('out-claude', zh ? '等待輸入…' : 'Waiting…', 'warn');
+    setBadge('out-codex', zh ? '等待輸入…' : 'Waiting…', 'warn');
     setDiag(
       'warn',
-      zh ? '在左側貼上任何 SKILL.md 即可即時檢測' : 'Paste any SKILL.md on the left to test',
-      zh
-        ? '所有檢查都在你的瀏覽器本地執行，不會上傳任何檔案。'
-        : 'Everything runs locally in your browser—nothing is uploaded.'
+      zh ? '在左側貼上 SKILL.md 即可即時測試' : 'Paste a SKILL.md on the left to test',
+      zh ? '檢查全程在瀏覽器本地執行，不會上傳任何內容。' : 'Checks run locally in your browser—nothing is uploaded.'
     );
     return;
   }
 
   if (!NAME_SLUG_RE.test(folder)) {
-    setBadge('out-agy', zh ? '✕ 資料夾名不合規' : '✕ Invalid folder name', 'err');
-    setBadge('out-codex', zh ? '✕ 資料夾名不合規' : '✕ Invalid folder name', 'err');
+    setBadge('out-agy', zh ? '✕ 資料夾名不合規' : '✕ Invalid folder', 'err');
     setBadge('out-claude', zh ? '△ 建議小寫連字號' : '△ Prefer kebab-case', 'warn');
+    setBadge('out-codex', zh ? '✕ 資料夾名不合規' : '✕ Invalid folder', 'err');
     setDiag(
       'warn',
-      zh ? '資料夾名稱請用小寫英文、數字與連字號 (-)' : 'Use lowercase letters, digits, and hyphens for the folder name',
-      zh
-        ? '避免空白或大寫在不同作業系統與工具間造成載入失敗。'
-        : 'Spaces or uppercase letters cause inconsistent skill discovery across OSes.',
+      zh ? '資料夾名稱請用小寫英文與連字號 (-)' : 'Use lowercase letters and hyphens for the folder name',
+      zh ? '避免空白或大寫在不同工具間造成讀取失敗。' : 'Keeps skill discovery consistent across tools and OSes.',
       () => {
         folderInput.value = 'codebase-trace';
         evaluatePlayground();
@@ -507,19 +488,16 @@ function evaluatePlayground() {
   const secretHit = SECRET_RE.exec(text);
   if (secretHit) {
     setBadge('out-agy', zh ? '🛑 已攔截金鑰' : '🛑 Blocked: Secret', 'err');
-    setBadge('out-codex', zh ? '🛑 已攔截金鑰' : '🛑 Blocked: Secret', 'err');
     setBadge('out-claude', zh ? '🛑 已攔截金鑰' : '🛑 Blocked: Secret', 'err');
+    setBadge('out-codex', zh ? '🛑 已攔截金鑰' : '🛑 Blocked: Secret', 'err');
     setDiag(
       'err',
-      zh ? '安全閥攔截：偵測到疑似 API Key 或私密金鑰' : 'Blocked before sync: possible API key or secret',
+      zh ? '偵測到疑似 API Key，腳本會中止同步' : 'Possible API key detected—sync stopped',
       zh
-        ? `抓到「${secretHit[0].slice(0, 24)}…」。Skill Hub 會拒絕同步與回存，避免金鑰寫進共用目錄或推上 Git。`
-        : `Detected "${secretHit[0].slice(0, 24)}…". Skill Hub aborts before copying so secrets never leak into dotfiles or Git.`,
+        ? `發現「${secretHit[0].slice(0, 22)}…」，避免金鑰被複製到共用目錄或推上 Git。`
+        : `Found "${secretHit[0].slice(0, 22)}…". Blocked so secrets aren’t copied into dotfiles or Git.`,
       () => {
-        editor.value = text.replace(
-          SECRET_RE,
-          zh ? '請改從環境變數讀取 $STAGING_API_KEY' : 'read $STAGING_API_KEY from environment variables'
-        );
+        editor.value = text.replace(SECRET_RE, '$API_KEY');
         evaluatePlayground();
       }
     );
@@ -528,20 +506,18 @@ function evaluatePlayground() {
 
   const fmMatch = FRONTMATTER_RE.exec(text);
   if (!fmMatch) {
-    setBadge('out-agy', zh ? '✕ 不報錯直接消失' : '✕ Silently ignored', 'err');
-    setBadge('out-codex', zh ? '✕ 不報錯直接消失' : '✕ Silently ignored', 'err');
-    setBadge('out-claude', zh ? '△ 勉強可讀 (較寬鬆)' : '△ Works (lenient)', 'warn');
+    setBadge('out-agy', zh ? '✕ 會被直接略過' : '✕ Silently ignored', 'err');
+    setBadge('out-claude', zh ? '△ 勉強可讀' : '△ Works (lenient)', 'warn');
+    setBadge('out-codex', zh ? '✕ 會被直接略過' : '✕ Silently ignored', 'err');
     setDiag(
       'warn',
+      zh ? '少了最上面的 --- 標題區塊' : 'Missing top --- header block',
       zh
-        ? '跨工具最常踩的坑：少了最開頭的 --- 資訊區'
-        : 'Most common cross-tool trap: missing top --- frontmatter',
-      zh
-        ? 'Claude Code 沒寫開頭也能跑，但直接搬去 Codex 與 Antigravity 時會被靜默略過！補上 name 與 description 就三邊通用了。'
-        : 'Claude Code loads headerless files, so everything seems fine—until Codex and Antigravity silently drop the skill. Add name and description at the top.',
+        ? '沒有 name 與 description 時，Codex 與 Antigravity 會靜默略過這份技能。補上後就能三邊通用。'
+        : 'Without name and description at the top, Codex and Antigravity skip the file. Add the header so all three load it.',
       () => {
         const desc = zh
-          ? '改碼前先追蹤一個功能從入口到畫面的完整呼叫路徑。'
+          ? '改碼前先追蹤一個功能從入口指令到畫面的呼叫路徑。'
           : 'Trace one feature from entry command to output before editing code.';
         editor.value = `---\nname: ${folder}\ndescription: ${desc}\n---\n\n` + text;
         evaluatePlayground();
@@ -557,19 +533,19 @@ function evaluatePlayground() {
 
   if (!nameMatch || nameMatch[1] !== folder) {
     const found = nameMatch ? nameMatch[1] : null;
-    setBadge('out-agy', zh ? '✕ 名稱對不上資料夾' : '✕ Name mismatch', 'err');
-    setBadge('out-codex', zh ? '✕ 名稱對不上資料夾' : '✕ Name mismatch', 'err');
+    setBadge('out-agy', zh ? '✕ 名稱不一致' : '✕ Name mismatch', 'err');
     setBadge('out-claude', zh ? '△ 勉強可讀' : '△ Works (lenient)', 'warn');
+    setBadge('out-codex', zh ? '✕ 名稱不一致' : '✕ Name mismatch', 'err');
     setDiag(
       'warn',
-      zh ? `開頭的 name 必須與資料夾「${folder}」一致` : `Frontmatter name must match folder "${folder}"`,
+      zh ? `開頭的 name 需與資料夾「${folder}」相同` : `Header name should match folder "${folder}"`,
       found
         ? zh
-          ? `目前檔案裡寫 name: ${found}，但資料夾叫 ${folder}。對齊後才能確保每套工具都正確掛載。`
-          : `File declares "name: ${found}" inside folder "${folder}". Aligning them keeps discovery reliable everywhere.`
+          ? `目前寫的是 name: ${found}，對齊資料夾名稱後即可正常同步。`
+          : `Currently set to "name: ${found}". Matching the folder keeps loading reliable.`
         : zh
-          ? '開頭區塊缺少合法的小寫連字號 name 欄位。'
-          : 'Frontmatter is missing a valid lowercase kebab-case name field.',
+          ? '開頭區塊缺少 name 欄位。'
+          : 'Header is missing a valid name field.',
       () => {
         if (found && NAME_SLUG_RE.test(found)) {
           folderInput.value = found;
@@ -585,17 +561,17 @@ function evaluatePlayground() {
   }
 
   if (!rawDesc) {
-    setBadge('out-agy', zh ? '✕ 缺少觸發說明' : '✕ Dropped (no description)', 'err');
-    setBadge('out-codex', zh ? '✕ 缺少觸發說明' : '✕ Dropped (no description)', 'err');
-    setBadge('out-claude', zh ? '△ 無法判斷觸發時機' : '△ No auto-trigger cue', 'warn');
+    setBadge('out-agy', zh ? '✕ 缺少 description' : '✕ No description', 'err');
+    setBadge('out-claude', zh ? '△ 無自動觸發提示' : '△ No trigger hint', 'warn');
+    setBadge('out-codex', zh ? '✕ 缺少 description' : '✕ No description', 'err');
     setDiag(
       'warn',
-      zh ? '開頭少了 description 說明欄位' : 'Missing non-empty description in frontmatter',
+      zh ? '開頭缺少 description 說明' : 'Missing description in header',
       zh
-        ? 'AI Agent 是靠閱讀 description 決定什麼時候該自動呼叫這份技能，留空就不會被主動啟用。'
-        : 'Coding agents read description to decide when to activate a skill. Without it, the skill won’t trigger.',
+        ? 'Agent 需要靠這行說明才知道什麼時候該啟用這份技能。'
+        : 'Agents read description to know when to activate the skill.',
       () => {
-        const d = zh ? '說明此技能解決的任務與啟用時機。' : 'Describe when the agent should activate this workflow.';
+        const d = zh ? '說明這份技能的用途與觸發時機。' : 'Describe when the agent should use this skill.';
         if (/^description:.*$/m.test(header)) {
           editor.value = text.replace(/^description:.*$/m, `description: ${d}`);
         } else {
@@ -609,15 +585,15 @@ function evaluatePlayground() {
 
   const pathHit = LOCAL_PATH_RE.exec(text);
   if (pathHit) {
-    setBadge('out-agy', zh ? '⚠ 換電腦就找不到' : '⚠ Breaks on new machine', 'warn');
-    setBadge('out-codex', zh ? '⚠ 換電腦就找不到' : '⚠ Breaks on new machine', 'warn');
-    setBadge('out-claude', zh ? '⚠ 換電腦就找不到' : '⚠ Breaks on new machine', 'warn');
+    setBadge('out-agy', zh ? '⚠ 換電腦會失效' : '⚠ Breaks on new PC', 'warn');
+    setBadge('out-claude', zh ? '⚠ 換電腦會失效' : '⚠ Breaks on new PC', 'warn');
+    setBadge('out-codex', zh ? '⚠ 換電腦會失效' : '⚠ Breaks on new PC', 'warn');
     setDiag(
       'warn',
-      zh ? '安全閥攔截：寫死了這台電腦專屬的個人路徑' : 'Blocked: hardcoded personal machine path',
+      zh ? '寫死了這台電腦的個人路徑' : 'Contains a hardcoded laptop path',
       zh
-        ? `抓到「${pathHit[0]}」。搬去另一台筆電就會失效，也會暴露本機帳號名稱；建議改用專案相對路徑或 ~/。`
-        : `Found "${pathHit[0]}". Hardcoded user directories break on your second machine and leak local usernames—use relative paths or ~/.`,
+        ? `發現「${pathHit[0]}」，同步到另一台電腦會找不到檔案，建議改成相對路徑 ./。`
+        : `Found "${pathHit[0]}". Use a relative path (./) so the skill works on every machine.`,
       () => {
         editor.value = text.replace(new RegExp(LOCAL_PATH_RE.source, 'g'), './');
         evaluatePlayground();
@@ -626,15 +602,15 @@ function evaluatePlayground() {
     return;
   }
 
-  setBadge('out-agy', zh ? '✓ 自動打包外掛並載入' : '✓ Auto-bundled & loaded', 'ok');
-  setBadge('out-codex', zh ? '✓ 正常載入' : '✓ Loads cleanly', 'ok');
-  setBadge('out-claude', zh ? '✓ 正常載入' : '✓ Loads cleanly', 'ok');
+  setBadge('out-agy', zh ? '✓ 自動包好外掛同步' : '✓ Syncs + plugin.json', 'ok');
+  setBadge('out-claude', zh ? '✓ 可直接同步' : '✓ Ready to sync', 'ok');
+  setBadge('out-codex', zh ? '✓ 可直接同步' : '✓ Ready to sync', 'ok');
   setDiag(
     'ok',
-    zh ? '全部通過！這份技能可安全同步到所有工具與電腦' : 'All clear! Ready for every harness and machine',
+    zh ? '格式沒問題！可直接透過腳本同步到三個地方' : 'Looks good! Ready to sync across all three tools',
     zh
-      ? '開頭格式、路徑乾淨度與金鑰檢查皆通過，可直接用下方指令預覽或安裝。'
-      : 'Metadata contract, path hygiene, and secret checks all pass. Copy the command below to preview or sync.'
+      ? '複製下方指令就能預覽或一鍵寫入對應的工具目錄。'
+      : 'Copy the command below to preview or sync to your chosen tool.'
   );
 }
 
@@ -662,17 +638,47 @@ window.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => applyLang(btn.dataset.langPref));
   });
 
-  document.querySelectorAll('.flow-btn').forEach((btn) => {
+  /* Progressive Step Pills */
+  document.querySelectorAll('.cloud-step-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentFlow = btn.dataset.flow;
-      renderArch();
+      currentArchView = btn.dataset.step;
+      renderArchView();
     });
+  });
+
+  /* Next Step Button cycles Overview -> 1 -> 2 -> 3 -> Overview */
+  document.getElementById('cloud-next-step').addEventListener('click', () => {
+    const idx = STEP_ORDER.indexOf(currentArchView);
+    currentArchView = STEP_ORDER[(idx + 1) % STEP_ORDER.length];
+    renderArchView();
+  });
+
+  /* Clickable SVG Nodes (click to spotlight; click again to reset to Overview) */
+  document.querySelectorAll('.svg-node').forEach((node) => {
+    const toggleNode = () => {
+      const key = `node:${node.dataset.node}`;
+      currentArchView = currentArchView === key ? 'all' : key;
+      renderArchView();
+    };
+    node.addEventListener('click', toggleNode);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleNode();
+      }
+    });
+  });
+
+  /* Archify Live / Still Motion Toggle */
+  document.getElementById('motion-toggle-btn').addEventListener('click', () => {
+    applyMotion(currentMotion === 'live' ? 'still' : 'live');
   });
 
   document.getElementById('arch-cmd-copy').addEventListener('click', () => {
     copyText(document.getElementById('arch-cmd-code').textContent);
   });
 
+  /* Section 02 Playground Presets */
   document.querySelectorAll('.pg-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       currentPreset = chip.dataset.preset;
@@ -750,6 +756,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const topbar = document.getElementById('topbar');
   window.addEventListener('scroll', () => topbar.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
 
+  applyMotion(currentMotion);
   applyLang(currentLang);
   updateCmdBar();
 });
