@@ -3,13 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skill Hub — The portable skill library built for agents</title>
-  <meta name="description" content="Write a workflow once as plain SKILL.md. Validate frontmatter, block machine-specific paths, and sync across Codex, Claude Code, and Antigravity with SHA-256 verification.">
+  <title>Skill Hub — Write a skill once. Use it in every coding agent.</title>
+  <meta name="description" content="Keep one clean SKILL.md library in Git and sync safely across Claude Code, OpenAI Codex, and Google Antigravity without overwriting local edits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ming-tai-yang.github.io/skill-hub/">
+  <meta property="og:title" content="Skill Hub — Write a skill once. Use it in every coding agent.">
+  <meta property="og:description" content="Sync portable SKILL.md workflows across Claude Code, OpenAI Codex, and Antigravity with zero dependencies and conflict-safe protection.">
+  <meta property="og:image" content="https://ming-tai-yang.github.io/skill-hub/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skill Hub — Portable SKILL.md library for coding agents">
+  <meta name="twitter:description" content="Keep one clean SKILL.md library in Git and sync safely across Claude Code, Codex, and Antigravity.">
+  <meta name="twitter:image" content="https://ming-tai-yang.github.io/skill-hub/og-card.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a5e'/%3E%3Cstop offset='55%25' stop-color='%23fe5226'/%3E%3Cstop offset='100%25' stop-color='%23e63b0f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='7' width='28' height='18' rx='5' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap">
   <script>
     (function () {
       var pref = localStorage.getItem('skillhub-theme') || 'auto';
       var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var savedLang = localStorage.getItem('skillhub-lang');
+      var lang = savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
     })();
   </script>
   <link rel="stylesheet" href="./styles.css">
@@ -26,9 +43,9 @@
       </div>
 
       <nav class="center-nav" aria-label="Primary">
-        <a href="#demo">Live Stage</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#features">Inspector</a>
+        <a href="#architecture" data-i18n="navArch">How it works</a>
+        <a href="#example" data-i18n="navExample">Example</a>
+        <a href="#quickstart" data-i18n="navStart">Quickstart</a>
         <a href="#faq">FAQ</a>
         <a class="gh-nav-link" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -38,6 +55,13 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Bilingual Switcher (EN / 中文) -->
+        <div class="lang-switch" role="radiogroup" aria-label="Language">
+          <button type="button" class="lang-btn" role="radio" aria-checked="true" data-lang-pref="en">EN</button>
+          <button type="button" class="lang-btn" role="radio" aria-checked="false" data-lang-pref="zh">中文</button>
+        </div>
+
+        <!-- Theme Switcher -->
         <div class="theme-switch" role="radiogroup" aria-label="Color theme">
           <button type="button" class="theme-btn" role="radio" aria-checked="true" data-theme-pref="auto" title="Auto theme" aria-label="Auto theme">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12" fill="currentColor"/></svg>
@@ -49,8 +73,9 @@
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.2 10.2A5.8 5.8 0 0 1 5.8 2.8a5.8 5.8 0 1 0 7.4 7.4Z"/></svg>
           </button>
         </div>
-        <a class="btn-primary" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
-          <span>View on GitHub</span>
+
+        <a class="btn-primary nav-gh-cta" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="navCta">GitHub</span>
           <span class="arrow-shift" aria-hidden="true">→</span>
         </a>
       </div>
@@ -58,86 +83,303 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- =================================================================
+         HERO: Plain-language value proposition + beginner onboarding
+         ================================================================= -->
     <section class="hero wrap">
-      <a class="announce-pill" href="#demo">
+      <a class="announce-pill" href="#architecture">
         <span class="hub-mark" aria-hidden="true"></span>
-        <span>Zero-dependency sync for Codex, Claude Code &amp; Antigravity</span>
+        <span data-i18n="heroPill">Works across Claude Code, OpenAI Codex &amp; Google Antigravity</span>
         <span aria-hidden="true">→</span>
       </a>
 
-      <h1>The portable skill library built for agents<span class="hub-mark stop" aria-hidden="true"></span></h1>
+      <h1>
+        <span data-i18n="heroTitle1">Write a skill once.</span><br>
+        <span data-i18n="heroTitle2">Use it in every coding agent</span><span class="hub-mark stop" aria-hidden="true"></span>
+      </h1>
 
-      <p class="hero-sub">
-        Every workflow is a plain <code>SKILL.md</code> folder. Validate metadata frontmatter, screen out machine-specific paths, and sync across coding harnesses with SHA-256 verification.
+      <p class="hero-sub" data-i18n="heroSub">
+        Stop manually copying SKILL.md folders across three hidden directories. Keep one clean library in Git, distribute to every harness in one step, and never overwrite tweaks you just made locally.
       </p>
 
       <div class="hero-ctas">
         <a class="btn-primary" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
-          <span>Explore on GitHub</span>
+          <span data-i18n="heroBtnGh">Explore on GitHub</span>
           <span class="arrow-shift" aria-hidden="true">→</span>
         </a>
-        <button type="button" class="cli-pill" data-copy="git clone https://github.com/Ming-Tai-Yang/skill-hub.git" data-copy-label="Copied git clone command">
-          <span class="cli-dollar">$</span>
-          <span>git clone https://github.com/Ming-Tai-Yang/skill-hub.git</span>
+        <button type="button" class="cli-pill" id="copy-agent-prompt">
+          <span class="cli-dollar">✦</span>
+          <span data-i18n="heroBtnAgent">Copy setup prompt for your AI agent</span>
           <span class="copy-icon" aria-hidden="true">⧉</span>
         </button>
       </div>
 
       <p class="agent-prompt-row">
-        Using an agent? <button type="button" class="link-underline" id="copy-agent-prompt">Copy the bootstrap prompt instead</button>
+        <span data-i18n="heroCliHint">Prefer terminal?</span>
+        <button type="button" class="link-underline mono-inline" data-copy="git clone https://github.com/Ming-Tai-Yang/skill-hub.git">
+          $ git clone https://github.com/Ming-Tai-Yang/skill-hub.git ⧉
+        </button>
       </p>
     </section>
 
-    <!-- Interactive Hero Stage -->
-    <section class="stage-section wrap" id="demo" aria-label="Interactive workflow sync stage">
-      <div class="stage-frame">
-        <div class="ruler-top" aria-hidden="true">
-          <span class="folio">SKILL.MD</span>
-          <div class="ruler-line"></div>
-          <span class="folio">SHA-256 · BYTE-EXACT</span>
-          <div class="ruler-line"></div>
-          <span class="folio">0 DEPENDENCIES</span>
-        </div>
-
-        <div class="stage-card">
-          <div class="stage-topbar">
-            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="stage-title-bar" id="stage-title-bar">01 / 04 · MULTI-HARNESS SYNC</div>
-            <div class="stage-status-pill" id="stage-status-pill">3 / 3 Verified</div>
-          </div>
-          <div class="stage-viewport" id="stage-viewport"></div>
-        </div>
-
-        <div class="stage-controls">
-          <div class="stage-marks" role="tablist" aria-label="Demo scenarios">
-            <button type="button" class="stage-mark active playing" aria-label="Scenario 1: Multi-harness sync"><span class="stage-mark-fill"></span></button>
-            <button type="button" class="stage-mark" aria-label="Scenario 2: Portability guardrails"><span class="stage-mark-fill"></span></button>
-            <button type="button" class="stage-mark" aria-label="Scenario 3: Second-restore safety"><span class="stage-mark-fill"></span></button>
-            <button type="button" class="stage-mark" aria-label="Scenario 4: Dual-repo architecture"><span class="stage-mark-fill"></span></button>
-          </div>
-          <div class="stage-caption" id="stage-caption">01 / 04 · MULTI-HARNESS SYNC</div>
-          <div class="stage-nav-btns">
-            <button type="button" class="ctrl-btn" id="stage-pause-btn">Pause</button>
-            <button type="button" class="ctrl-btn" id="stage-prev-btn" aria-label="Previous scenario">Prev</button>
-            <button type="button" class="ctrl-btn" id="stage-next-btn" aria-label="Next scenario">Next</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 / 04: How It Works -->
-    <section class="section-block wrap" id="how-it-works">
+    <!-- =================================================================
+         01 / 04: THE CROSS-HARNESS ARCHITECTURE LOOP (No auto-jump!)
+         ================================================================= -->
+    <section class="arch-section wrap" id="architecture">
       <div class="section-folio-bar">
         <div class="section-folio-left">
           <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow">SKILL-HUB · HOW IT WORKS</span>
+          <span class="eyebrow" data-i18n="archEyebrow">HOW IT WORKS ACROSS HARNESSES</span>
         </div>
         <span class="folio">01 / 04</span>
       </div>
 
-      <h2 class="section-heading">Three steps to carry your workflow anywhere.</h2>
-      <p class="section-sub">No background daemon, no proprietary lock-in, and no silent overwrites when moving between Windows and macOS.</p>
+      <div class="arch-head-row">
+        <div>
+          <h2 class="section-heading" data-i18n="archHeading">How one skill moves safely between tools.</h2>
+          <p class="section-sub" data-i18n="archSub">
+            Each coding agent expects skills in a different folder and format. Click the three everyday moments below to see how Skill Hub keeps them in sync.
+          </p>
+        </div>
+
+        <!-- 3 User-Controlled Flow Buttons (No auto-advance) -->
+        <div class="flow-switcher" role="tablist" aria-label="Workflow lifecycle stages">
+          <button type="button" role="tab" aria-selected="true" class="flow-btn active" data-flow="install" data-i18n="flowTab1">
+            01 · Distribute (install)
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="flow-btn" data-flow="protect" data-i18n="flowTab2">
+            02 · Protect local edits
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="flow-btn" data-flow="capture" data-i18n="flowTab3">
+            03 · Capture back
+          </button>
+        </div>
+      </div>
+
+      <div class="ruler-top" aria-hidden="true">
+        <span class="folio" data-i18n="rulerLeft">ONE GIT SOURCE</span>
+        <div class="ruler-line"></div>
+        <span class="folio" data-i18n="rulerMid">PYTHON STDLIB · 0 DEPENDENCIES</span>
+        <div class="ruler-line"></div>
+        <span class="folio" data-i18n="rulerRight">EVERY HARNESS</span>
+      </div>
+
+      <!-- Visual 3-Column Pipeline Card -->
+      <div class="tile arch-board">
+        <div class="arch-grid">
+          <!-- Column 1: Source Repository -->
+          <div class="arch-node" id="arch-source-node">
+            <div class="node-header">
+              <span class="node-kicker" data-i18n="nodeRepoKicker">SINGLE SOURCE OF TRUTH</span>
+              <span class="node-pill" id="arch-repo-pill">Git Repo</span>
+            </div>
+            <h3 class="node-title" data-i18n="nodeRepoTitle">Your Skill Library</h3>
+            <div class="folder-box">
+              <div><span class="f-accent">skills/</span></div>
+              <div class="f-indent">├─ codebase-trace/<strong>SKILL.md</strong></div>
+              <div class="f-indent">└─ release-preflight/<strong>SKILL.md</strong></div>
+              <div class="f-muted">sources.json <span data-i18n="nodeSourcesHint">(pins 3rd-party plugins)</span></div>
+            </div>
+            <p class="node-caption" id="arch-repo-note"></p>
+          </div>
+
+          <!-- Flow Connector 1 -->
+          <div class="arch-connector" aria-hidden="true">
+            <div class="conn-badge" id="conn-1-arrow">→</div>
+            <span class="conn-label" id="conn-1-label"></span>
+          </div>
+
+          <!-- Column 2: library.py Translator & Guard -->
+          <div class="arch-node arch-engine-node" id="arch-engine-node">
+            <div class="node-header">
+              <span class="node-kicker" data-i18n="nodeEngineKicker">TRANSLATOR &amp; SAFETY VALVE</span>
+              <span class="node-pill ok" id="arch-engine-pill"></span>
+            </div>
+            <h3 class="node-title"><code>library.py</code></h3>
+            <ul class="engine-checklist" id="arch-engine-list"></ul>
+          </div>
+
+          <!-- Flow Connector 2 -->
+          <div class="arch-connector" aria-hidden="true">
+            <div class="conn-badge" id="conn-2-arrow">→</div>
+            <span class="conn-label" id="conn-2-label"></span>
+          </div>
+
+          <!-- Column 3: 3 Destination Harnesses -->
+          <div class="arch-harnesses">
+            <div class="dest-card" id="dest-agy">
+              <div class="dest-top">
+                <strong>Google Antigravity</strong>
+                <span class="dest-status" id="status-agy"></span>
+              </div>
+              <code>~/.gemini/config/plugins/skill-hub/</code>
+              <span class="dest-special" data-i18n="agySpecial">★ Auto-creates plugin.json bundle</span>
+            </div>
+
+            <div class="dest-card" id="dest-claude">
+              <div class="dest-top">
+                <strong>Claude Code</strong>
+                <span class="dest-status" id="status-claude"></span>
+              </div>
+              <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code>
+            </div>
+
+            <div class="dest-card" id="dest-codex">
+              <div class="dest-top">
+                <strong>OpenAI Codex</strong>
+                <span class="dest-status" id="status-codex"></span>
+              </div>
+              <code>~/.codex/skills/&lt;name&gt;/SKILL.md</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Plain-Language Explanation + Matching Command -->
+        <div class="arch-story-bar">
+          <p class="arch-story-text" id="arch-story-text"></p>
+          <button type="button" class="arch-cmd-pill" id="arch-cmd-copy">
+            <span class="cli-dollar">$</span>
+            <code id="arch-cmd-code">python library.py install --harness antigravity --apply</code>
+            <span class="copy-icon" aria-hidden="true">⧉</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 / 04: ONE REAL EXAMPLE + OPTIONAL INTERACTIVE CHECKER
+         ================================================================= -->
+    <section class="section-block wrap" id="example">
+      <div class="section-folio-bar">
+        <div class="section-folio-left">
+          <span class="hub-mark" aria-hidden="true"></span>
+          <span class="eyebrow" data-i18n="exEyebrow">REAL-WORLD EXAMPLE</span>
+        </div>
+        <span class="folio">02 / 04</span>
+      </div>
+
+      <h2 class="section-heading" data-i18n="exHeading">Moving a skill from one tool to another.</h2>
+      <p class="section-sub" data-i18n="exSub">
+        Suppose you wrote a skill in Claude Code and want to bring it to Antigravity, Codex, and your second laptop. Click a common slip below—or edit the text directly—to see what happens in each tool without Skill Hub’s check.
+      </p>
+
+      <article class="tile playground-tile">
+        <!-- Preset Scenario Bar -->
+        <div class="pg-toolbar">
+          <div class="pg-presets" role="tablist" aria-label="Example scenarios">
+            <button type="button" role="tab" aria-selected="true" class="pg-chip active" data-preset="clean" data-i18n="presetClean">
+              ✓ Portable skill
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="noHeader" data-i18n="presetHeader">
+              ⚡ Forgot top --- header
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="localPath" data-i18n="presetPath">
+              ⚡ Hardcoded laptop path
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pg-chip" data-preset="secret" data-i18n="presetSecret">
+              ⚡ Left a test API key
+            </button>
+          </div>
+
+          <button type="button" class="pg-paste-btn" id="pg-clear-btn" data-i18n="pgClearBtn">
+            ✎ Paste your own SKILL.md
+          </button>
+        </div>
+
+        <!-- Split Editor + Real Tool Outcomes -->
+        <div class="pg-split">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <label class="folder-edit-label">
+                <span>skills/</span>
+                <input type="text" id="pg-folder" value="codebase-trace" aria-label="Skill folder name" spellcheck="false">
+                <span>/SKILL.md</span>
+              </label>
+              <span class="folio" id="pg-sha" style="color:#9a938b">SHA-256</span>
+            </div>
+            <textarea id="pg-editor" rows="11" spellcheck="false" aria-label="SKILL.md content"></textarea>
+          </div>
+
+          <div class="outcome-panel">
+            <div>
+              <span class="eyebrow" data-i18n="outcomeEyebrow">WHAT HAPPENS IN EACH HARNESS</span>
+              <div class="outcome-list">
+                <div class="outcome-row">
+                  <div>
+                    <strong>Google Antigravity</strong>
+                    <small>~/.gemini/config/plugins/skill-hub/</small>
+                  </div>
+                  <span class="outcome-badge" id="out-agy"></span>
+                </div>
+                <div class="outcome-row">
+                  <div>
+                    <strong>OpenAI Codex</strong>
+                    <small>~/.codex/skills/</small>
+                  </div>
+                  <span class="outcome-badge" id="out-codex"></span>
+                </div>
+                <div class="outcome-row">
+                  <div>
+                    <strong>Claude Code</strong>
+                    <small>~/.claude/skills/</small>
+                  </div>
+                  <span class="outcome-badge" id="out-claude"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plain-Language Diagnosis + 1-Click Auto-Fix -->
+            <div class="diag-box" id="diag-box">
+              <strong id="diag-title"></strong>
+              <p id="diag-desc"></p>
+              <button type="button" class="autofix-btn" id="autofix-btn" hidden data-i18n="autofixLabel">
+                ✨ Fix it in one click
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated 1-Line Sync Command Bar -->
+        <div class="pg-cmd-bar">
+          <div class="pg-cmd-controls">
+            <span class="pg-cmd-label" data-i18n="syncToLabel">Sync command for:</span>
+            <div class="mini-seg" role="group" aria-label="Target harness">
+              <button type="button" class="mini-seg-btn active" data-target-h="antigravity">Antigravity</button>
+              <button type="button" class="mini-seg-btn" data-target-h="claude">Claude Code</button>
+              <button type="button" class="mini-seg-btn" data-target-h="codex">Codex</button>
+              <button type="button" class="mini-seg-btn" data-target-h="project">.agents/skills</button>
+            </div>
+            <label class="apply-check">
+              <input type="checkbox" id="cmd-apply-toggle">
+              <span data-i18n="applyToggleLabel">Write files (<code>--apply</code>)</span>
+            </label>
+          </div>
+
+          <button type="button" class="cmd-copy-pill" id="pg-cmd-copy">
+            <span class="cli-dollar">$</span>
+            <code id="pg-cmd-text">python library.py install --harness antigravity</code>
+            <span class="copy-icon" aria-hidden="true">⧉</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================
+         03 / 04: BEGINNER 3-STEP QUICKSTART
+         ================================================================= -->
+    <section class="section-block wrap" id="quickstart">
+      <div class="section-folio-bar">
+        <div class="section-folio-left">
+          <span class="hub-mark" aria-hidden="true"></span>
+          <span class="eyebrow" data-i18n="qsEyebrow">BEGINNER QUICKSTART</span>
+        </div>
+        <span class="folio">03 / 04</span>
+      </div>
+
+      <h2 class="section-heading" data-i18n="qsHeading">Start your own portable library in three steps.</h2>
+      <p class="section-sub" data-i18n="qsSub">
+        Keep the sync engine open-source, keep your personal know-how private, and set up any new computer in under a minute.
+      </p>
 
       <div class="steps-grid">
         <article class="tile step-tile">
@@ -145,12 +387,15 @@
             <span class="eyebrow">STEP 01</span>
             <span class="step-bars" aria-hidden="true"><i class="lit"></i><i></i><i></i></span>
           </div>
-          <h3>Preview every write</h3>
-          <p>Run without <code>--apply</code> first. Inspect which folders will be created, which already match byte-for-byte, and which have local edits.</p>
+          <h3 data-i18n="step1Title">Create your private vault</h3>
+          <p data-i18n="step1Desc">
+            Copy or template <code>skill-hub</code> into your own <strong>Private</strong> GitHub repo (e.g. <code>my-skills-private</code>) and drop your daily <code>SKILL.md</code> folders inside <code>skills/</code>.
+          </p>
           <div class="mini-terminal">
-            <span class="t-acc">$</span> python library.py install --harness antigravity<br>
-            <span class="t-dim">Preview .../plugins/skill-hub/plugin.json</span><br>
-            <span class="t-dim">Preview skills/codebase-trace -&gt; .../skills/codebase-trace</span>
+            my-skills-private/ <span class="t-dim">(Private Repo)</span><br>
+            ├─ library.py<br>
+            ├─ sources.json<br>
+            └─ skills/your-workflow/SKILL.md
           </div>
         </article>
 
@@ -159,13 +404,14 @@
             <span class="eyebrow">STEP 02</span>
             <span class="step-bars" aria-hidden="true"><i></i><i class="lit"></i><i></i></span>
           </div>
-          <h3>Apply &amp; verify digests</h3>
-          <p>Files stage into a sibling temp directory, pass SHA-256 verification, and swap atomically. Antigravity automatically receives its <code>plugin.json</code> manifest.</p>
+          <h3 data-i18n="step2Title">Preview first, then install</h3>
+          <p data-i18n="step2Desc">
+            Run without <code>--apply</code> to inspect a safe dry-run preview. When everything looks right, add <code>--apply</code> to sync across your installed coding agents.
+          </p>
           <div class="mini-terminal">
-            <span class="t-acc">$</span> python library.py verify --harness antigravity<br>
-            <span class="t-ok">OK</span> codebase-trace<br>
-            <span class="t-ok">OK</span> release-preflight<br>
-            <span class="t-ok">OK</span> skill-hub-sync
+            <span class="t-acc">$</span> python library.py install --harness antigravity<br>
+            <span class="t-acc">$</span> python library.py install --harness antigravity --apply<br>
+            <span class="t-ok">OK</span> verified byte-for-byte
           </div>
         </article>
 
@@ -174,188 +420,22 @@
             <span class="eyebrow">STEP 03</span>
             <span class="step-bars" aria-hidden="true"><i></i><i></i><i class="lit"></i></span>
           </div>
-          <h3>Capture refinements back</h3>
-          <p>Improved a skill mid-project? Capture it back with an explicit backup path. Hardcoded local paths and stray credentials fail fast before <code>git add</code>.</p>
+          <h3 data-i18n="step3Title">Keep 3rd-party suites separate</h3>
+          <p data-i18n="step3Desc">
+            Don’t copy 80-branch community plugins into <code>skills/</code>. Record their repo URL and version once in <code>sources.json</code> so your personal library stays clutter-free.
+          </p>
           <div class="mini-terminal">
-            <span class="t-acc">$</span> python library.py capture codebase-trace \<br>
-            &nbsp;&nbsp;--harness claude --backup ../prev --apply<br>
-            <span class="t-ok">Backup</span> -&gt; ../prev/codebase-trace · <span class="t-ok">Synced</span>
+            <span class="t-dim">// sources.json</span><br>
+            { "name": "pstack", "entry": "poteto-mode",<br>
+            &nbsp;&nbsp;"version": "0.9.160" }
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 02 / 04: Inspector & Composer -->
-    <section class="section-block wrap" id="features">
-      <div class="section-folio-bar">
-        <div class="section-folio-left">
-          <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow">SKILL-HUB · PORTABILITY ENGINE</span>
-        </div>
-        <span class="folio">02 / 04</span>
-      </div>
-
-      <h2 class="section-heading">Plain Markdown files. Strict portable guarantees.</h2>
-      <p class="section-sub">Claude Code tolerates missing YAML frontmatter while Codex and Antigravity drop invalid headers. Skill Hub enforces one clean contract everywhere.</p>
-
-      <div class="feature-stack">
-        <!-- Showcase A: File Inspector -->
-        <article class="tile">
-          <div class="feature-header">
-            <h3>A skill is a self-contained folder</h3>
-            <a class="ext-link" id="inspector-gh-link" href="https://github.com/Ming-Tai-Yang/skill-hub/tree/main/skills" target="_blank" rel="noopener noreferrer">
-              <span>codebase-trace/SKILL.md on GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div class="skill-tabs" role="tablist" aria-label="Starter skills">
-            <button type="button" class="skill-tab active" data-skill="codebase-trace">codebase-trace</button>
-            <button type="button" class="skill-tab" data-skill="release-preflight">release-preflight</button>
-            <button type="button" class="skill-tab" data-skill="skill-hub-sync">skill-hub-sync</button>
-          </div>
-
-          <div class="feature-split">
-            <div class="code-window">
-              <div class="code-window-bar">
-                <span id="inspector-path">skills/codebase-trace/SKILL.md</span>
-                <span>
-                  <span id="inspector-meta">MARKDOWN · 18 LINES</span>
-                  · <button type="button" class="link-underline" id="copy-skill-btn" style="color:#ff8a5e">Copy</button>
-                </span>
-              </div>
-              <pre id="inspector-code"></pre>
-            </div>
-
-            <div class="audit-panel">
-              <div>
-                <span class="eyebrow">LIVE DIGEST RECEIPT</span>
-                <h4 style="margin:8px 0 14px;font-size:18px;font-weight:600">Cross-harness verification checks</h4>
-                <div class="audit-list">
-                  <div class="audit-row"><span>YAML frontmatter (<code>name</code> + <code>description</code>)</span><span class="badge-ok">VALID</span></div>
-                  <div class="audit-row"><span>User-home paths (<code>C:\Users\</code>, <code>/Users/</code>)</span><span class="badge-ok">0 FOUND</span></div>
-                  <div class="audit-row"><span>Secrets &amp; key files (<code>.pem</code>, <code>.env</code>, PATs)</span><span class="badge-ok">0 FOUND</span></div>
-                  <div class="audit-row"><span>Symlinks &amp; Windows reparse junctions</span><span class="badge-ok">BLOCKED</span></div>
-                  <div class="audit-row"><span>Byte-level SHA-256 tree digest</span><code class="folio" id="inspector-sha">a8e41c92...4f02b7</code></div>
-                </div>
-              </div>
-              <div class="tile-folio-foot" style="margin-top:8px">
-                <span class="folio">READY FOR CODEX · CLAUDE · ANTIGRAVITY</span>
-                <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub/blob/main/library.py" target="_blank" rel="noopener noreferrer">library.py ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Showcase B: Interactive CLI Composer -->
-        <article class="tile">
-          <div class="feature-header">
-            <h3>Compose your sync command</h3>
-            <span class="folio">INTERACTIVE CLI BUILDER</span>
-          </div>
-
-          <div class="composer-controls">
-            <div class="composer-group" role="group" aria-label="CLI command">
-              <button type="button" class="comp-btn active" data-comp-cmd="install">install</button>
-              <button type="button" class="comp-btn" data-comp-cmd="verify">verify</button>
-              <button type="button" class="comp-btn" data-comp-cmd="capture">capture</button>
-              <button type="button" class="comp-btn" data-comp-cmd="list">list</button>
-            </div>
-            <div class="composer-group" role="group" aria-label="Target harness">
-              <button type="button" class="comp-btn active" data-comp-harness="antigravity">Antigravity</button>
-              <button type="button" class="comp-btn" data-comp-harness="claude">Claude Code</button>
-              <button type="button" class="comp-btn" data-comp-harness="codex">Codex</button>
-              <button type="button" class="comp-btn" data-comp-harness="custom">Custom --target</button>
-            </div>
-            <div class="composer-group">
-              <button type="button" class="comp-btn" id="comp-apply-toggle">--apply</button>
-            </div>
-          </div>
-
-          <div class="composer-output">
-            <div><span class="cli-dollar">$</span> <span id="composer-cmd-text">python library.py install --harness antigravity</span></div>
-            <button type="button" class="copy-cmd-btn" id="composer-copy-btn">Copy command</button>
-          </div>
-          <p class="composer-explain" id="composer-explain"></p>
-        </article>
-
-        <!-- Showcase C: Bring Your Own Agent -->
-        <article class="tile">
-          <div class="feature-header">
-            <h3>Bring your own coding harness</h3>
-            <span class="folio">ONE FORMAT · FOUR TARGETS</span>
-          </div>
-          <div class="harness-grid">
-            <div class="harness-card">
-              <strong>Google Antigravity</strong>
-              <code>~/.gemini/config/plugins/skill-hub/</code>
-              <span class="harness-env">GEMINI_CONFIG_DIR · Auto plugin.json</span>
-            </div>
-            <div class="harness-card">
-              <strong>Claude Code</strong>
-              <code>~/.claude/skills/&lt;skill&gt;/SKILL.md</code>
-              <span class="harness-env">CLAUDE_CONFIG_DIR · Native skills</span>
-            </div>
-            <div class="harness-card">
-              <strong>OpenAI Codex</strong>
-              <code>~/.codex/skills/&lt;skill&gt;/SKILL.md</code>
-              <span class="harness-env">CODEX_HOME · Native skills</span>
-            </div>
-            <div class="harness-card">
-              <strong>Project Workspace</strong>
-              <code>--target ./.agents/skills</code>
-              <span class="harness-env">Team VCS · Hierarchical discovery</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 / 04: Origin & GitHub Proof Bento -->
-    <section class="section-block wrap" id="origin">
-      <div class="section-folio-bar">
-        <div class="section-folio-left">
-          <span class="hub-mark" aria-hidden="true"></span>
-          <span class="eyebrow">DESIGN ORIGIN &amp; OPEN SOURCE</span>
-        </div>
-        <span class="folio">03 / 04</span>
-      </div>
-
-      <div class="proof-grid">
-        <article class="tile">
-          <span class="eyebrow">FIELD NOTE · JASON YANG</span>
-          <blockquote class="quote-text">
-            “My first version was a usage leaderboard. Then I asked a better question: which parts of a familiar task would I actually have to rebuild if I switched computers or assistants tomorrow?”
-          </blockquote>
-          <div class="tile-folio-foot">
-            <span class="folio">PUBLIC ENGINE · PRIVATE VAULT</span>
-            <a class="ext-link" href="https://jason-yang-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Read on Jason’s Portfolio ↗</a>
-          </div>
-        </article>
-
-        <article class="tile">
-          <span class="eyebrow">OPEN SOURCE REPOSITORY</span>
-          <div class="serif-stat">0 deps</div>
-          <p style="margin:0;color:var(--text-soft);font-size:14.5px">Pure Python 3.10+ standard library (~210 lines) with unit tests for symlinks, Windows junctions, and atomic rollback.</p>
-          <div class="tile-folio-foot">
-            <span class="folio">MIT LICENSE</span>
-            <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">Star on GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="tile">
-          <span class="eyebrow">AUTOMATED GATES</span>
-          <div class="serif-stat">5 / 5</div>
-          <p style="margin:0;color:var(--text-soft);font-size:14.5px">Reparse-point block, frontmatter schema, user-home path screen, credential regex scan, and SHA-256 verification.</p>
-          <div class="tile-folio-foot">
-            <span class="folio">TEST SUITE INCLUDED</span>
-            <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub/blob/main/test_library.py" target="_blank" rel="noopener noreferrer">test_library.py ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 / 04: FAQ -->
+    <!-- =================================================================
+         04 / 04: CONCISE FAQ
+         ================================================================= -->
     <section class="section-block wrap" id="faq">
       <div class="section-folio-bar">
         <div class="section-folio-left">
@@ -365,88 +445,82 @@
         <span class="folio">04 / 04</span>
       </div>
 
-      <h2 class="section-heading">Questions, answered.</h2>
+      <h2 class="section-heading" data-i18n="faqHeading">Common questions.</h2>
       <p class="section-sub">
-        Something else on your mind? <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub ↗</a>
+        <span data-i18n="faqSub">Have another question or idea?</span>
+        <a class="ext-link" href="https://github.com/Ming-Tai-Yang/skill-hub/issues" target="_blank" rel="noopener noreferrer" data-i18n="faqIssueLink">Open an issue on GitHub ↗</a>
       </p>
 
       <div class="faq-list">
         <details class="faq-item">
           <summary>
             <span class="faq-num">01</span>
-            <span class="faq-q">How do I keep my personal workflows private while using Skill Hub?</span>
+            <span class="faq-q" data-i18n="faqQ1">Why not just use symlinks (ln -s) across folders?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <div class="faq-a">
-            Use the dual-repository pattern: clone or template <code>Ming-Tai-Yang/skill-hub</code> into your own <strong>Private</strong> GitHub repository (for example, <code>skill-hub-private</code>) and store your personal <code>skills/&lt;name&gt;/SKILL.md</code> files there. The sync engine stays identical while your working prompts remain private.
+          <div class="faq-a" data-i18n="faqA1">
+            Agent sandboxes frequently block symlinks and Windows NTFS junctions—and if an agent accidentally mangles a symlinked file during a task, your Git repository breaks immediately. Copying with digest verification isolates experiments until you intentionally run <code>capture</code>.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-num">02</span>
-            <span class="faq-q">Why copy and verify SHA-256 digests instead of symlinking folders?</span>
+            <span class="faq-q" data-i18n="faqQ2">What is the difference between the public repo and my private repo?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <div class="faq-a">
-            Symlinks and Windows NTFS junctions behave inconsistently across sandboxed agent runtimes—and an accidental destructive edit inside one tool immediately mutates your repository. Explicit staging with SHA-256 verification isolates local experiments until you deliberately run <code>capture</code>.
+          <div class="faq-a" data-i18n="faqA2">
+            The public <code>Ming-Tai-Yang/skill-hub</code> repository shares the MIT-licensed sync script (<code>library.py</code>) and three generic starter examples. Your own private fork holds your real daily prompts, editorial checklists, and team workflows so nothing confidential is ever exposed.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-num">03</span>
-            <span class="faq-q">How does Antigravity packaging differ from Codex and Claude Code?</span>
+            <span class="faq-q" data-i18n="faqQ3">Why does Antigravity need plugin.json while Claude and Codex don’t?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <div class="faq-a">
-            Codex and Claude Code discover loose folders under <code>~/.codex/skills/</code> and <code>~/.claude/skills/</code>. Antigravity groups global customizations into toggleable plugins under <code>~/.gemini/config/plugins/&lt;name&gt;/</code>, so <code>--harness antigravity</code> automatically creates and validates <code>plugin.json</code> alongside <code>skills/</code>.
+          <div class="faq-a" data-i18n="faqA3">
+            Claude Code and Codex scan loose skill folders under <code>~/.claude/skills/</code> and <code>~/.codex/skills/</code>. Antigravity organizes global customizations as toggleable plugins under <code>~/.gemini/config/plugins/&lt;name&gt;/</code>, so <code>--harness antigravity</code> automatically creates and validates <code>plugin.json</code> for you.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
             <span class="faq-num">04</span>
-            <span class="faq-q">What happens if I edited a skill locally on my new laptop?</span>
+            <span class="faq-q" data-i18n="faqQ4">Does it require Node.js, pip packages, or a background daemon?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <div class="faq-a">
-            Running <code>install --apply</code> compares digests first. Any destination folder with local edits prints <code>CONFLICT (unchanged)</code> and is skipped untouched. To replace it intentionally—or capture it back into Git—pass the skill name and a fresh <code>--backup</code> directory outside both trees.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span class="faq-num">05</span>
-            <span class="faq-q">Should I copy third-party multi-skill plugins into skills/?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="faq-a">
-            No. Large community suites expose dozens of internal sub-commands that clutter your repository and drift out of date. Record their upstream repository, pinned commit or version, and primary entry point once in <code>sources.json</code> (see <code>sources.example.json</code>).
+          <div class="faq-a" data-i18n="faqA4">
+            None at all. <code>library.py</code> uses only the Python 3.10+ standard library (~210 lines of readable code) and runs only when you invoke it.
           </div>
         </details>
       </div>
     </section>
 
-    <!-- Bottom Ember Install Banner -->
+    <!-- =================================================================
+         BOTTOM EMBER BANNER
+         ================================================================= -->
     <section class="install-section wrap" id="install">
       <div class="install-banner">
-        <h2>Make your workflows portable in the next minute<span class="hub-mark stop stop-white" aria-hidden="true"></span></h2>
-        <p>Clone the zero-dependency sync engine, run a dry-run preview, and carry your best methods to every coding agent.</p>
+        <h2>
+          <span data-i18n="ctaHeading">Carry your best workflows to every agent</span><span class="hub-mark stop stop-white" aria-hidden="true"></span>
+        </h2>
+        <p data-i18n="ctaSub">Clone the zero-dependency sync engine on GitHub, or copy the prompt and let your AI agent preview it for you.</p>
         <div class="install-ctas">
           <a class="btn-paper" href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">
-            <span>Open Repository on GitHub</span>
+            <span data-i18n="ctaBtnGh">Open Repository on GitHub</span>
             <span class="arrow-shift" aria-hidden="true">→</span>
           </a>
-          <button type="button" class="cli-pill-glass" data-copy="python library.py list" data-copy-label="Copied python library.py list">
-            <span style="opacity:.75">$</span>
-            <span>python library.py list</span>
+          <button type="button" class="cli-pill-glass" id="cta-copy-agent">
+            <span>✦</span>
+            <span data-i18n="ctaBtnAgent">Copy agent setup prompt</span>
             <span aria-hidden="true">⧉</span>
           </button>
         </div>
         <div class="install-folio">
           <span>MIT LICENSED · PYTHON 3.10+ STDLIB</span>
-          <span>CODEX · CLAUDE CODE · ANTIGRAVITY</span>
+          <span>CLAUDE CODE · CODEX · ANTIGRAVITY</span>
         </div>
       </div>
     </section>
@@ -460,21 +534,21 @@
             <span class="hub-mark" aria-hidden="true"></span>
             <span>skill-hub</span>
           </div>
-          <p style="margin:0;color:var(--muted);font-size:13.5px;max-width:30ch">
-            Portable <code>SKILL.md</code> sync and verification across AI coding harnesses.
+          <p style="margin:0;color:var(--muted);font-size:13.5px;max-width:32ch" data-i18n="footerTagline">
+            Portable SKILL.md sync and protection across AI coding harnesses.
           </p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h4 data-i18n="footerColGuide">Guide</h4>
           <ul>
-            <li><a href="#demo">Interactive Stage</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#features">Skill Inspector</a></li>
+            <li><a href="#architecture" data-i18n="navArch">How it works</a></li>
+            <li><a href="#example" data-i18n="navExample">Example</a></li>
+            <li><a href="#quickstart" data-i18n="navStart">Quickstart</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div>
-          <h4>Repository</h4>
+          <h4 data-i18n="footerColRepo">Open Source</h4>
           <ul>
             <li><a href="https://github.com/Ming-Tai-Yang/skill-hub" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></li>
             <li><a href="https://github.com/Ming-Tai-Yang/skill-hub/blob/main/library.py" target="_blank" rel="noopener noreferrer">library.py ↗</a></li>
@@ -483,10 +557,10 @@
           </ul>
         </div>
         <div>
-          <h4>Author</h4>
+          <h4 data-i18n="footerColAuthor">Author</h4>
           <ul>
             <li><a href="https://jason-yang-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Jason Yang Portfolio ↗</a></li>
-            <li><a href="https://jason-yang-portfolio.vercel.app/ai-workflow/" target="_blank" rel="noopener noreferrer">Origin Field Note ↗</a></li>
+            <li><a href="https://jason-yang-portfolio.vercel.app/ai-workflow/" target="_blank" rel="noopener noreferrer" data-i18n="footerFieldNote">Design Field Note ↗</a></li>
             <li><a href="https://github.com/Ming-Tai-Yang" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a></li>
           </ul>
         </div>
@@ -499,7 +573,7 @@
       </div>
 
       <div class="footer-meta">
-        <span>MIT License · Zero external runtime dependencies</span>
+        <span data-i18n="footerLicense">MIT License · Zero external runtime dependencies</span>
         <span>Crafted by <a class="link-underline" href="https://jason-yang-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Jason Yang</a></span>
       </div>
     </div>
