@@ -1,0 +1,21 @@
+{
+  "dependencies": [
+    {
+      "name": "pstack",
+      "source": "https://github.com/michael-denyer/pstack-claude",
+      "version": "0.9.160",
+      "entry": "poteto-mode",
+      "preferences": {
+        "inheritModel": true,
+        "inheritEffort": true,
+        "independentReview": true,
+        "sessionHook": false
+      }
+    },
+    {
+      "name": "archify",
+      "source": "https://github.com/tt-a1i/archify",
+      "version": "3.2.0"
+    }
+  ]
+}
